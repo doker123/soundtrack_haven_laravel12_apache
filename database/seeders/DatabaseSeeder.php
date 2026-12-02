@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call(StatusSeeder::class);
         $this->createAdmin();
 
-        $this->call(DummyDataSeeder::class);
+        // $this->call(DummyDataSeeder::class);
     }
 
     /**

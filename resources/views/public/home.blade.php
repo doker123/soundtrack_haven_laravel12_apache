@@ -36,6 +36,9 @@
                 </div>
             @endforelse
         </div>
+        <div class="mt-4">
+            {{ $latestAlbums->links() }}
+        </div>
     </section>
     <section id="featured-tracks" class="flex flex-col gap-6">
         <div>
@@ -97,8 +100,8 @@
                         @auth
                             @if(auth()->user()->playlists->isNotEmpty())
                                 <div class="relative playlist-menu-container">
-                                    <button type="button" 
-                                            class="playlist-menu-btn text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-main-light/50 transition-colors cursor-pointer" 
+                                    <button type="button"
+                                            class="playlist-menu-btn text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-main-light/50 transition-colors cursor-pointer"
                                             title="В плейлист">
                                         +
                                     </button>
@@ -109,7 +112,7 @@
                                                 <form action="{{ route('public.playlists.tracks.add', $p) }}" method="POST">
                                                     @csrf
                                                     <input type="hidden" name="track_id" value="{{ $track->id }}">
-                                                    <button type="submit" 
+                                                    <button type="submit"
                                                             class="w-full text-left px-2 py-1.5 text-xs text-gray-300 hover:text-white hover:bg-violet-600/30 rounded-lg truncate block transition-colors cursor-pointer">
                                                         {{ $p->title }}
                                                     </button>
@@ -128,6 +131,9 @@
                 </div>
             @endforelse
         </div>
+        <div class="mt-4">
+            {{ $featuredTracks->links() }}
+        </div>
     </section>
     <section class="flex flex-col gap-6">
         <div>
@@ -139,7 +145,7 @@
                 <a href="{{route('public.authors.show', $author)}}">
                     <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col items-center text-center hover:border-violet-500/50 transition-all group">
                         <div class="w-24 h-24 rounded-full overflow-hidden bg-gray-900 mb-3 border-2 border-gray-700 group-hover:border-violet-400 transition-colors shadow-md">
-                            <img src="{{ $author->image_url }}"
+                            <img src="{{ asset('storage/' . $author->image) }}"
                                  alt="{{ $author->name }}"
                                  class="w-full h-full object-cover">
                         </div>
@@ -156,6 +162,9 @@
                     Авторы пока не добавлены.
                 </div>
             @endforelse
+        </div>
+        <div class="mt-4">
+            {{ $popularAuthors->links() }}
         </div>
     </section>
 </div>

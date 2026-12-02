@@ -20,7 +20,7 @@
         </div>
     </div>
     <div class="flex flex-col sm:flex-row gap-8 items-center sm:items-start bg-main-dark border border-gray-800 p-8 rounded-3xl mb-10 shadow-xl">
-        <img src="{{ $author->image_url }}" alt="{{ $author->name }}"
+        <img src="{{ asset('storage/' . $author->image) }}" alt="{{ $author->name }}"
             class="w-32 h-32 rounded-full object-cover border-4 border-violet-900 bg-gray-900 shrink-0 shadow-lg">
         <div class="flex-1 text-center sm:text-left">
             <h1 class="text-3xl font-extrabold text-white mb-2">{{ $author->name }}</h1>

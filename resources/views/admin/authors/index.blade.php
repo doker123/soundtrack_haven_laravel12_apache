@@ -33,7 +33,7 @@
             @forelse($authors as $author)
                 <div class="grid grid-cols-2 md:grid-cols-12 gap-4 items-center px-6 py-3.5 hover:bg-main-light/30 transition-colors text-sm">
                     <div class="col-span-1">
-                        <img src="{{ $author->image_url }}" alt="{{ $author->name }}" class="w-10 h-10 object-cover rounded-full border border-gray-700 bg-gray-900">
+                        <img src="{{ asset('storage/' . $author->image) }}" alt="{{ $author->name }}" class="w-10 h-10 object-cover rounded-full border border-gray-700 bg-gray-900">
                     </div>
                     <div class="col-span-4 font-semibold text-white truncate">
                         <a href="{{ route('admin.authors.show', $author) }}" class="hover:text-violet-300 transition-colors">

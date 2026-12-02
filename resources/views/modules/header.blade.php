@@ -14,7 +14,7 @@
                     </svg>
                 </button>
                 <div id="admin-menu" class="dropdown-menu absolute left-0 mt-2 w-48 bg-sidebar-bg border border-none rounded-2xl shadow-xl z-50 p-2 flex-col gap-1 hidden">
-                    <a href="{{route('admin.dashboard')}}" class="p-2.5 rounded-xl hover:bg-sidebar-hover transition-colors text-sm block text-left font-semibold text-violet-400">Панель управления</a>
+                    <a href="{{route('admin.dashboard')}}" class="p-2.5 rounded-xl hover:bg-sidebar-hover transition-colors text-sm block text-left">Панель управления</a>
                     <a href="{{route('admin.authors.index')}}" class="p-2.5 rounded-xl hover:bg-sidebar-hover transition-colors text-sm block text-left">Авторы</a>
                     <a href="{{route('admin.tracks.index')}}" class="p-2.5 rounded-xl hover:bg-sidebar-hover transition-colors text-sm block text-left">Треки</a>
                     <a href="{{route('admin.albums.index')}}" class="p-2.5 rounded-xl hover:bg-sidebar-hover transition-colors text-sm block text-left">Альбомы</a>

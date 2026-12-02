@@ -25,9 +25,9 @@ class StoreTrackRequest extends FormRequest
         return [
             "title" => ["required", "string", "max:255"],
             "author_id" => ["required", "integer", "exists:authors,id"],
-            "album_id" => ["required", "integer", "exists:album,id"],
+            "album_id" => ["required", "integer", "exists:albums,id"],
             "status_id" => ["required", "integer", "exists:statuses,id"],
-            "cover" => ["required", "file", 'mimes:jpg,png,jpeg', "max:2080"],
+            "cover" => ["required", "file", 'mimes:jpg,png,jpeg,webp', "max:2080"],
             "release_date" => ["nullable", "date"],
             "description" => ["nullable", "string"],
             "position" => ["nullable", "integer", "min:0", "max:255"],

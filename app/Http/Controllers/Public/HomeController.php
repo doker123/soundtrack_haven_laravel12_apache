@@ -16,26 +16,24 @@ class HomeController extends Controller
         $latestAlbums = Album::with("author")
             ->published()
             ->latest("release_date")
-            ->take(5)
-            ->get();
+            ->paginate(5, ['*'], 'albums_page');
 
         $popularAuthors = Author::withCount(["albums", "tracks"])
             ->orderByDesc("tracks_count")
             ->take(6)
-            ->get();
+            ->paginate(6, ['*'], 'authors_page');
 
         $publicPlaylists = Playlist::with("user")
             ->public()
             ->withCount("tracks")
             ->latest()
             ->take(5)
-            ->get();
+            ->paginate(5, ['*'], 'playlists_page');
 
         $featuredTracks = Track::with(["author", "album"])
             ->published()
             ->latest()
-            ->take(10)
-            ->get();
+            ->paginate(10, ['*'], 'tracks_page');
 
         return view(
             "public.home",

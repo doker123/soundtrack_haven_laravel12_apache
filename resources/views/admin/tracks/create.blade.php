@@ -9,6 +9,7 @@
         <h1 class="text-3xl font-bold text-white mt-2">Загрузить новый трек</h1>
     </div>
     <div class="bg-main-dark border border-gray-800 p-8 rounded-3xl shadow-xl">
+        
         <form action="{{ route('admin.tracks.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
             <div>
@@ -63,6 +64,13 @@
                 <input type="file" id="audio" name="audio" accept="audio/mp3, audio/wav, audio/ogg, audio/flac" required
                        class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
                 <p class="text-xs text-gray-500 mt-1">Поддерживаемые форматы: MP3, WAV, FLAC, OGG (до 50 МБ).</p>
+                @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="audio" class="block text-sm font-medium text-gray-300 mb-2">Обложка *</label>
+                <input type="file" id="cover" name="cover" required
+                       class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
+                <p class="text-xs text-gray-500 mt-1">Поддерживаемые форматы: jpeg, png, webp (до 2 МБ).</p>
                 @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div class="flex items-center justify-end gap-4 pt-4 border-t border-gray-800">

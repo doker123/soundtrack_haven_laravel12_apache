@@ -39,12 +39,12 @@ class Album extends Model
     {
         return $this->hasMany(Track::class);
     }
-    
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->whereHas('status', fn ($q) => $q->where('name', 'published'));
     }
-    
+
     public function getCoverUrlAttribute(): string
     {
         if ($this->cover_path && Storage::disk('public')->exists($this->cover_path)) {

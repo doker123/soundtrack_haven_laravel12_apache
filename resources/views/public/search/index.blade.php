@@ -4,7 +4,7 @@
 <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col gap-8">
     <div class="flex flex-col gap-4">
         <h1 class="text-3xl font-extrabold text-white">Поиск</h1>
-        <form action="{{ route('search') }}" method="GET" class="relative max-w-2xl">
+        <form action="{{ route('public.search') }}" method="GET" class="relative max-w-2xl">
             @if($type !== 'all')
                 <input type="hidden" name="type" value="{{ $type }}">
             @endif
@@ -29,35 +29,35 @@
     </div>
     @if($query !== '' && mb_strlen($query) >= 2)
         <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-gray-800 text-sm font-medium">
-            <a href="{{ route('search', ['q' => $query, 'type' => 'all']) }}"
+            <a href="{{ route('public.search', ['q' => $query, 'type' => 'all']) }}"
                class="px-4 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ $type === 'all' ? 'bg-violet-600 text-white shadow-md' : 'bg-main-dark text-gray-400 hover:text-white hover:bg-gray-800' }}">
                 <span>Все</span>
                 <span class="text-xs px-1.5 py-0.5 rounded-full {{ $type === 'all' ? 'bg-violet-800 text-violet-100' : 'bg-gray-800 text-gray-400' }}">
                     {{ $counts['total'] }}
                 </span>
             </a>
-            <a href="{{ route('search', ['q' => $query, 'type' => 'tracks']) }}"
+            <a href="{{ route('public.search', ['q' => $query, 'type' => 'tracks']) }}"
                class="px-4 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ $type === 'tracks' ? 'bg-violet-600 text-white shadow-md' : 'bg-main-dark text-gray-400 hover:text-white hover:bg-gray-800' }}">
                 <span>Треки</span>
                 <span class="text-xs px-1.5 py-0.5 rounded-full {{ $type === 'tracks' ? 'bg-violet-800 text-violet-100' : 'bg-gray-800 text-gray-400' }}">
                     {{ $counts['tracks'] }}
                 </span>
             </a>
-            <a href="{{ route('search', ['q' => $query, 'type' => 'albums']) }}"
+            <a href="{{ route('public.search', ['q' => $query, 'type' => 'albums']) }}"
                class="px-4 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ $type === 'albums' ? 'bg-violet-600 text-white shadow-md' : 'bg-main-dark text-gray-400 hover:text-white hover:bg-gray-800' }}">
                 <span>Альбомы</span>
                 <span class="text-xs px-1.5 py-0.5 rounded-full {{ $type === 'albums' ? 'bg-violet-800 text-violet-100' : 'bg-gray-800 text-gray-400' }}">
                     {{ $counts['albums'] }}
                 </span>
             </a>
-            <a href="{{ route('search', ['q' => $query, 'type' => 'authors']) }}"
+            <a href="{{ route('public.search', ['q' => $query, 'type' => 'authors']) }}"
                class="px-4 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ $type === 'authors' ? 'bg-violet-600 text-white shadow-md' : 'bg-main-dark text-gray-400 hover:text-white hover:bg-gray-800' }}">
                 <span>Авторы</span>
                 <span class="text-xs px-1.5 py-0.5 rounded-full {{ $type === 'authors' ? 'bg-violet-800 text-violet-100' : 'bg-gray-800 text-gray-400' }}">
                     {{ $counts['authors'] }}
                 </span>
             </a>
-            <a href="{{ route('search', ['q' => $query, 'type' => 'playlists']) }}"
+            <a href="{{ route('public.search', ['q' => $query, 'type' => 'playlists']) }}"
                class="px-4 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-2 {{ $type === 'playlists' ? 'bg-violet-600 text-white shadow-md' : 'bg-main-dark text-gray-400 hover:text-white hover:bg-gray-800' }}">
                 <span>Плейлисты</span>
                 <span class="text-xs px-1.5 py-0.5 rounded-full {{ $type === 'playlists' ? 'bg-violet-800 text-violet-100' : 'bg-gray-800 text-gray-400' }}">
@@ -95,7 +95,7 @@
                         <span class="text-xs text-gray-500 font-normal">({{ $counts['tracks'] }})</span>
                     </h2>
                     @if($type === 'all' && $counts['tracks'] > $tracks->count())
-                        <a href="{{ route('search', ['q' => $query, 'type' => 'tracks']) }}"
+                        <a href="{{ route('public.search', ['q' => $query, 'type' => 'tracks']) }}"
                            class="text-xs text-violet-400 hover:text-violet-300 font-semibold transition-colors">
                             Показать все треки ({{ $counts['tracks'] }}) →
                         </a>
@@ -148,7 +148,7 @@
                         <span class="text-xs text-gray-500 font-normal">({{ $counts['albums'] }})</span>
                     </h2>
                     @if($type === 'all' && $counts['albums'] > $albums->count())
-                        <a href="{{ route('search', ['q' => $query, 'type' => 'albums']) }}"
+                        <a href="{{ route('public.search', ['q' => $query, 'type' => 'albums']) }}"
                            class="text-xs text-violet-400 hover:text-violet-300 font-semibold transition-colors">
                             Показать все альбомы ({{ $counts['albums'] }}) →
                         </a>
@@ -191,7 +191,7 @@
                         <span class="text-xs text-gray-500 font-normal">({{ $counts['authors'] }})</span>
                     </h2>
                     @if($type === 'all' && $counts['authors'] > $authors->count())
-                        <a href="{{ route('search', ['q' => $query, 'type' => 'authors']) }}"
+                        <a href="{{ route('public.search', ['q' => $query, 'type' => 'authors']) }}"
                            class="text-xs text-violet-400 hover:text-violet-300 font-semibold transition-colors">
                             Показать всех авторов ({{ $counts['authors'] }}) →
                         </a>
@@ -231,7 +231,7 @@
                         <span class="text-xs text-gray-500 font-normal">({{ $counts['playlists'] }})</span>
                     </h2>
                     @if($type === 'all' && $counts['playlists'] > $playlists->count())
-                        <a href="{{ route('search', ['q' => $query, 'type' => 'playlists']) }}"
+                        <a href="{{ route('public.search', ['q' => $query, 'type' => 'playlists']) }}"
                            class="text-xs text-violet-400 hover:text-violet-300 font-semibold transition-colors">
                             Показать все плейлисты ({{ $counts['playlists'] }}) →
                         </a>
