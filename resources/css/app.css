@@ -28,3 +28,12 @@
     --color-icon-purple: #c5aaff;
     --color-text-muted: #9fa4bc;
 }
+
+@utility no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

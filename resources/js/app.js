@@ -1,27 +1,16 @@
 import "./bootstrap";
 import "./dropdown";
+import "./carousel";
 import AudioPlayer from "./AudioPlayer";
 
 document.addEventListener("DOMContentLoaded", () => {
     const player = new AudioPlayer();
 
-    // 1. Обычный клик по конкретному треку
-    document.addEventListener("click", (e) => {
-        // Если кликнули по кнопке добавления в плейлист или внутри меню — не воспроизводить трек
-        if (e.target.closest(".playlist-menu-container") || e.target.closest("button") || e.target.closest("form")) {
-            return;
-        }
-
-        const trackBtn = e.target.closest("[data-track-url]");
-        if (!trackBtn) return;
-
-
-
-        // Собираем все треки страницы в очередь
-        const allTrackEls = Array.from(
+    const buildTrackQueue = () => {
+        const trackEls = Array.from(
             document.querySelectorAll("[data-track-url]"),
         );
-        player.queue = allTrackEls.map((el) => ({
+        const tracks = trackEls.map((el) => ({
             id: el.dataset.trackId,
             title: el.dataset.trackTitle,
             author: el.dataset.trackAuthor,
@@ -29,60 +18,41 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: el.dataset.trackDuration,
             url: el.dataset.trackUrl,
         }));
+        return { trackEls, tracks };
+    };
 
-        player.currentIndex = allTrackEls.indexOf(trackBtn);
+    // 1. Обычный клик по конкретному треку
+    document.addEventListener("click", (e) => {
+        // Игнорируем клики по интерактивным элементам внутри карточки трека
+        if (
+            e.target.closest(".playlist-menu-container") ||
+            e.target.closest("button") ||
+            e.target.closest("form") ||
+            e.target.closest("a")
+        ) {
+            return;
+        }
 
+        const trackBtn = e.target.closest("[data-track-url]");
+        if (!trackBtn) return;
 
-        if (player.currentIndex !== -1) {
-            player.loadTrack(player.queue[player.currentIndex]);
+        const { trackEls, tracks } = buildTrackQueue();
+        const startIndex = trackEls.indexOf(trackBtn);
+        if (startIndex !== -1) {
+            player.setQueue(tracks, startIndex);
         }
     });
 
-    // 2. Кнопка «Слушать весь альбом»
-    const playAlbumBtn = document.getElementById("play-album-btn");
-    if (playAlbumBtn) {
-        playAlbumBtn.addEventListener("click", () => {
-            // Находим все треки альбома на странице
-            const trackEls = Array.from(
-                document.querySelectorAll("[data-track-url]"),
-            );
+    // 2. Кнопки воспроизведения всех треков на странице (альбом / автор)
+    ["play-album-btn", "play-all-author-tracks"].forEach((btnId) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
 
-            if (trackEls.length === 0) {
-                alert("В этом альбоме пока нет треков для воспроизведения");
-                return;
-            }
-
-            player.queue = trackEls.map((el) => ({
-                id: el.dataset.trackId,
-                title: el.dataset.trackTitle,
-                author: el.dataset.trackAuthor,
-                cover: el.dataset.trackCover,
-                duration: el.dataset.trackDuration,
-                url: el.dataset.trackUrl,
-            }));
-
-            player.currentIndex = 0;
-            player.loadTrack(player.queue[0]);
+        btn.addEventListener("click", () => {
+            const { tracks } = buildTrackQueue();
+            player.setQueue(tracks, 0);
         });
-    }
-
-    const playAuthorBtn = document.getElementById('play-all-author-tracks');
-    if (playAuthorBtn) {
-        playAuthorBtn.addEventListener('click', () => {
-            const trackEls = Array.from(document.querySelectorAll('[data-track-url]'));
-            if (!trackEls.length) return;
-            player.queue = trackEls.map(el => ({
-                id: el.dataset.trackId,
-                title: el.dataset.trackTitle,
-                author: el.dataset.trackAuthor,
-                cover: el.dataset.trackCover,
-                duration: el.dataset.trackDuration,
-                url: el.dataset.trackUrl,
-            }));
-            player.currentIndex = 0;
-            player.loadTrack(player.queue[0]);
-        });
-    }
+    });
 
     // 4. Логика меню добавления в плейлист (только по нажатию)
     let activeDropdown = null;

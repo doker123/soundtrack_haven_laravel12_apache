@@ -74,8 +74,7 @@ export default class AudioPlayer {
             this.sendHistory();
             this.next();
         });
-        this.audio.addEventListener("ended", () => this.next());
-        this.audio.addEventListener("error", (e) => {
+        this.audio.addEventListener("error", () => {
             console.error(
                 "Ошибка загрузки аудио:",
                 this.audio.error,
@@ -86,10 +85,12 @@ export default class AudioPlayer {
 
         this.audio.addEventListener("play", () => {
             this.playStartedAt = Date.now();
+            this.updatePlayIcon(true);
         });
 
         this.audio.addEventListener("pause", () => {
             this.accumulatePlayTime();
+            this.updatePlayIcon(false);
         });
 
         window.addEventListener("beforeunload", () => {
@@ -139,6 +140,7 @@ export default class AudioPlayer {
 
         this.audio.pause();
         this.audio.currentTime = 0;
+        this.isSeeking = false;
 
         this.currentTrackId = trackData.id || null;
         this.accumulatedMs = 0;
@@ -148,17 +150,22 @@ export default class AudioPlayer {
         this.fallbackDuration = Number(trackData.duration) || 0;
         this.audio.src = trackData.url;
 
-        // Update UI
-        if (this.titleEl) this.titleEl.textContent = `Трек: ${trackData.title}`;
-        if (this.artistEl)
-            this.artistEl.textContent = `Автор: ${trackData.author || "Неизвестен"}`;
-        if (this.coverEl && trackData.cover) this.coverEl.src = trackData.cover;
-        if (this.durationEl && this.fallbackDuration > 0) {
-            this.durationEl.textContent = this.formatTime(
-                this.fallbackDuration,
-            );
+        if (this.titleEl) {
+            this.titleEl.textContent = `Трек: ${trackData.title}`;
+            this.titleEl.title = trackData.title || "";
         }
-        // Reset seek slider UI
+        if (this.artistEl) {
+            this.artistEl.textContent = `Автор: ${trackData.author || "Неизвестен"}`;
+        }
+        if (this.coverEl && trackData.cover) this.coverEl.src = trackData.cover;
+        if (this.currentTimeEl) this.currentTimeEl.textContent = "00:00";
+        if (this.durationEl) {
+            this.durationEl.textContent =
+                this.fallbackDuration > 0
+                    ? this.formatTime(this.fallbackDuration)
+                    : "00:00";
+        }
+   
         if (this.seekSlider) {
             this.seekSlider.value = 0;
             this.updateSeekFill(0);
@@ -174,7 +181,7 @@ export default class AudioPlayer {
     sendHistory() {
         this.accumulatePlayTime();
 
-        // В recordHistory стоит правило min:1000 (минимум 1 секунда)
+
         if (!this.currentTrackId || this.accumulatedMs < 1000) {
             return;
         }
@@ -182,7 +189,7 @@ export default class AudioPlayer {
         const trackId = this.currentTrackId;
         const durationMs = Math.round(this.accumulatedMs);
 
-        
+
         this.accumulatedMs = 0;
 
         const csrfToken = document.querySelector(
@@ -237,10 +244,21 @@ export default class AudioPlayer {
         if (!this.audio.src) return;
         this.audio.paused ? this.play() : this.pause();
     }
+    restartCurrentTrack() {
+        this.audio.currentTime = 0;
+        if (this.currentTimeEl) this.currentTimeEl.textContent = "00:00";
+        if (this.seekSlider) {
+            this.seekSlider.value = 0;
+            this.updateSeekFill(0);
+        }
+        if (this.audio.paused) {
+            this.play();
+        }
+    }
     next() {
         if (!this.queue.length) return;
         if (this.isLooping) {
-            this.audio.currentTime = 0;
+            this.restartCurrentTrack();
             return;
         }
         if (this.isShuffled && this.queue.length > 1) {
@@ -292,7 +310,7 @@ export default class AudioPlayer {
     prev() {
         if (!this.queue.length) return;
         if (this.isLooping || this.audio.currentTime > 3) {
-            this.audio.currentTime = 0;
+            this.restartCurrentTrack();
             return;
         }
         this.currentIndex =

@@ -1,18 +1,38 @@
 @extends('layouts.app')
 @section('title', 'Soundtrack Haven — Главная')
 @section('content')
-<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-14 w-full m-auto"">
-    <section class="flex flex-col gap-6">
-        <div class="flex justify-between items-end">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-14 w-full m-auto">
+    <section data-carousel class="flex flex-col gap-6">
+        <div class="flex justify-between items-end gap-4">
             <div>
                 <h2 class="text-2xl md:text-3xl font-extrabold text-white">Новые релизы альбомов</h2>
                 <p class="text-xs md:text-sm text-gray-400 mt-1">Свежие игровые оригинальные сборники</p>
             </div>
+            @if($latestAlbums->isNotEmpty())
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button"
+                            id="albums-prev-btn"
+                            aria-label="Прокрутить альбомы влево"
+                            class="w-9 h-9 rounded-xl bg-main-dark border border-gray-800 text-gray-300 hover:text-white hover:border-violet-500/50 hover:bg-main-light/40 transition-all flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <button type="button"
+                            id="albums-next-btn"
+                            aria-label="Прокрутить альбомы вправо"
+                            class="w-9 h-9 rounded-xl bg-main-dark border border-gray-800 text-gray-300 hover:text-white hover:border-violet-500/50 hover:bg-main-light/40 transition-all flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            @endif
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        <div class="carousel-track flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-2">
             @forelse($latestAlbums as $album)
-                <a href="{{route('public.albums.show', $album)}}">
-                    <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/50 transition-all group shadow-lg">
+                <a href="{{route('public.albums.show', $album)}}" class="block w-56 sm:w-64 shrink-0 snap-start">
+                    <div class="h-full bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/50 transition-all group shadow-lg">
                         <div class="overflow-hidden rounded-xl mb-3 aspect-square bg-gray-900 relative">
                             <img src="{{ $album->cover_url }}"
                                  alt="{{ $album->title }}"
@@ -31,7 +51,7 @@
                     </div>
                 </a>
             @empty
-                <div class="col-span-full py-12 text-center text-gray-500 bg-main-dark border border-gray-800 rounded-2xl">
+                <div class="w-full py-12 text-center text-gray-500 bg-main-dark border border-gray-800 rounded-2xl">
                     Альбомов пока нет.
                 </div>
             @endforelse
@@ -129,15 +149,37 @@
             @endforelse
         </div>
     </section>
-    <section class="flex flex-col gap-6">
-        <div>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-white">Легендарные авторы</h2>
-            <p class="text-xs md:text-sm text-gray-400 mt-1">Композиторы, создавшие звук великих игр</p>
+    <section data-carousel class="flex flex-col gap-6">
+        <div class="flex justify-between items-end gap-4">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white">Легендарные авторы</h2>
+                <p class="text-xs md:text-sm text-gray-400 mt-1">Композиторы, создавшие звук великих игр</p>
+            </div>
+            @if($popularAuthors->isNotEmpty())
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button"
+                            id="authors-prev-btn"
+                            aria-label="Прокрутить авторов влево"
+                            class="w-9 h-9 rounded-xl bg-main-dark border border-gray-800 text-gray-300 hover:text-white hover:border-violet-500/50 hover:bg-main-light/40 transition-all flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <button type="button"
+                            id="authors-next-btn"
+                            aria-label="Прокрутить авторов вправо"
+                            class="w-9 h-9 rounded-xl bg-main-dark border border-gray-800 text-gray-300 hover:text-white hover:border-violet-500/50 hover:bg-main-light/40 transition-all flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            @endif
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+        <div class="carousel-track flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-2">
             @forelse($popularAuthors as $author)
-                <a href="{{route('public.authors.show', $author)}}">
-                    <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col items-center text-center hover:border-violet-500/50 transition-all group">
+                <a href="{{route('public.authors.show', $author)}}" class="block w-44 sm:w-48 md:w-52 shrink-0 snap-start">
+                    <div class="h-full bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col items-center text-center hover:border-violet-500/50 transition-all group">
                         <div class="w-24 h-24 rounded-full overflow-hidden bg-gray-900 mb-3 border-2 border-gray-700 group-hover:border-violet-400 transition-colors shadow-md">
                             <img src="{{ asset('storage/' . $author->image) }}"
                                  alt="{{ $author->name }}"
@@ -152,7 +194,7 @@
                     </div>
                 </a>
             @empty
-                <div class="col-span-full py-10 text-center text-gray-500 bg-main-dark border border-gray-800 rounded-2xl">
+                <div class="w-full py-10 text-center text-gray-500 bg-main-dark border border-gray-800 rounded-2xl">
                     Авторы пока не добавлены.
                 </div>
             @endforelse
