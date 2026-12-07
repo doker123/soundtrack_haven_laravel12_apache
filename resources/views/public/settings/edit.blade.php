@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Настройки аккаунта')
 @section('content')
-    <div class="max-w-7xl mx-auto flex flex-col gap-5">
+    <div class="max-w-7xl mx-auto flex flex-col gap-5 w-full m-auto mb-20">
         <div>
             <h1 class="text-3xl font-extrabold text-white">Настройки профиля</h1>
             <p class="text-sm text-gray-400 mt-1">Персонализация профиля и параметры безопасности</p>

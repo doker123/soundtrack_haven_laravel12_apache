@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'История прослушиваний')
 @section('content')
-<div class="max-w-5xl mx-auto px-6 py-10">
+<div class="max-w-5xl mx-auto px-6 py-10 w-full m-auto">
     <div class="mb-8">
         <h1 class="text-3xl font-extrabold text-white">История прослушиваний</h1>
         <p class="text-sm text-gray-400 mt-1">Все треки, которые вы слушали</p>

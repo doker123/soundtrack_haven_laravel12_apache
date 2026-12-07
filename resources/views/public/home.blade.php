@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Soundtrack Haven — Главная')
 @section('content')
-<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-14">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-14 w-full m-auto"">
     <section class="flex flex-col gap-6">
         <div class="flex justify-between items-end">
             <div>
@@ -35,9 +35,6 @@
                     Альбомов пока нет.
                 </div>
             @endforelse
-        </div>
-        <div class="mt-4">
-            {{ $latestAlbums->links() }}
         </div>
     </section>
     <section id="featured-tracks" class="flex flex-col gap-6">
@@ -131,9 +128,6 @@
                 </div>
             @endforelse
         </div>
-        <div class="mt-4">
-            {{ $featuredTracks->links() }}
-        </div>
     </section>
     <section class="flex flex-col gap-6">
         <div>
@@ -162,9 +156,6 @@
                     Авторы пока не добавлены.
                 </div>
             @endforelse
-        </div>
-        <div class="mt-4">
-            {{ $popularAuthors->links() }}
         </div>
     </section>
 </div>

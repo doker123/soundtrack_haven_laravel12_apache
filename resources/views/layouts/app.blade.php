@@ -9,14 +9,14 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="icon" href="{{ asset('images/favicon/favicon.svg') }}">
 </head>
-<body class="bg-main-bg text-slate-100 antialised font-main flex flex-col">
+<body class="bg-main-bg text-slate-100 antialised font-main flex flex-col min-h-screen">
     @include('modules.header')
-    <div class="flex-1 flex flex-col">
-        <main class="flex-1">
-            @yield('content')
-        </main>
-        @include('modules.footer')
-    </div>
+    <main class="grow flex flex-col w-full">
+        @yield('content')
+    </main>
+
+    @include('modules.footer')
+
     @include('modules.player')
 </body>
 </html>

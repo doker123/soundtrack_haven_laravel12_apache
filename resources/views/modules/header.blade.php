@@ -55,7 +55,7 @@
             </a>
             <form action="{{ route('public.logout') }}" method="POST" class="inline">
                 @csrf
-                <button type="submit" class="text-xs text-red-400 hover:text-red-500 underline transition-colors cursor-pointer">
+                <button type="submit" class="text-sm text-white hover:underline transition-colors cursor-pointer">
                     Выйти
                 </button>
             </form>

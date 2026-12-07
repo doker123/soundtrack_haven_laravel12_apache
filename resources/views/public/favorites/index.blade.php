@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Soundtrack Haven — Избранное')
 @section('content')
-<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-8">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-8 w-full m-auto"">
     <section>
         <h1 class="text-2xl md:text-3xl font-extrabold text-white">
             Избранные треки

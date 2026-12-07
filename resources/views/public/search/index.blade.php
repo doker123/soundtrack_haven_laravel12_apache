@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Поиск по каталогу — Soundtrack Haven')
 @section('content')
-<div class="max-w-7xl mx-auto px-6 py-10 flex flex-col gap-8">
+<div class="max-w-7xl mx-auto px-6 py-10 flex flex-col gap-8 w-full m-auto">
     <div class="flex flex-col gap-4">
         <h1 class="text-3xl font-extrabold text-white">Поиск</h1>
         <form action="{{ route('public.search') }}" method="GET" class="relative max-w-2xl">

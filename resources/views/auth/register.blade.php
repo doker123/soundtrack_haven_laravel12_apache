@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Форма регистрации')
 @section('content')
-<div class="form-register flex-1 flex items-center justify-center pt-12 pb-12">
+<div class="form-register flex-1 flex items-center justify-center pt-12 pb-12 grow">
     <form class='flex flex-col gap-5' method="post" action="{{ url('/register') }}">
         @csrf
         <div class="flex flex-col gap-1">
