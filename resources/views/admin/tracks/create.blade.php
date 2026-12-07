@@ -9,7 +9,7 @@
         <h1 class="text-2xl sm:text-3xl font-bold text-white mt-2">Загрузить новый трек</h1>
     </div>
     <div class="bg-main-dark border border-gray-800 p-5 sm:p-8 rounded-3xl shadow-xl">
-        
+
         <form action="{{ route('admin.tracks.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
             <div>
@@ -22,7 +22,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div>
                     <label for="author_id" class="block text-sm font-medium text-gray-300 mb-2">Автор (композитор) *</label>
-                    <select id="author_id" name="author_id" required 
+                    <select id="author_id" name="author_id" required
                             class="w-full bg-main-light border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-violet-500">
                         <option value="">Выберите автора</option>
                         @foreach($authors as $author)
@@ -35,7 +35,7 @@
                 </div>
                 <div>
                     <label for="album_id" class="block text-sm font-medium text-gray-300 mb-2">Альбом</label>
-                    <select id="album_id" name="album_id" 
+                    <select id="album_id" name="album_id"
                             class="w-full bg-main-light border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-violet-500">
                         <option value="">Без альбома (отдельный сингл)</option>
                         @foreach($albums as $album)
@@ -49,7 +49,7 @@
             </div>
             <div>
                 <label for="status_id" class="block text-sm font-medium text-gray-300 mb-2">Статус *</label>
-                <select id="status_id" name="status_id" required 
+                <select id="status_id" name="status_id" required
                         class="w-full bg-main-light border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-violet-500">
                     @foreach($statuses as $status)
                         <option value="{{ $status->id }}" @selected(old('status_id') == $status->id)>
@@ -67,8 +67,8 @@
                 @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label for="audio" class="block text-sm font-medium text-gray-300 mb-2">Обложка *</label>
-                <input type="file" id="cover" name="cover" required
+                <label for="cover" class="block text-sm font-medium text-gray-300 mb-2">Обложка *</label>
+                <input type="file" id="cover" name="cover"
                        class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
                 <p class="text-xs text-gray-500 mt-1">Поддерживаемые форматы: jpeg, png, webp (до 2 МБ).</p>
                 @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
@@ -77,7 +77,7 @@
                 <a href="{{ route('admin.tracks.index') }}" class="px-5 py-2.5 text-center text-sm text-gray-400 hover:text-white transition-colors">
                     Отмена
                 </a>
-                <button type="submit" 
+                <button type="submit"
                         class="w-full bg-[#6d5898] hover:bg-[#5825b5] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md sm:w-auto">
                     Загрузить трек
                 </button>

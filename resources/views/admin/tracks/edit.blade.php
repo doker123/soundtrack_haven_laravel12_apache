@@ -21,7 +21,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div>
                     <label for="author_id" class="block text-sm font-medium text-gray-300 mb-2">Автор *</label>
-                    <select id="author_id" name="author_id" required 
+                    <select id="author_id" name="author_id" required
                             class="w-full bg-main-light border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-violet-500">
                         @foreach($authors as $author)
                             <option value="{{ $author->id }}" @selected(old('author_id', $track->author_id) == $author->id)>
@@ -33,7 +33,7 @@
                 </div>
                 <div>
                     <label for="album_id" class="block text-sm font-medium text-gray-300 mb-2">Альбом</label>
-                    <select id="album_id" name="album_id" 
+                    <select id="album_id" name="album_id"
                             class="w-full bg-main-light border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-violet-500">
                         <option value="">Без альбома (сингл)</option>
                         @foreach($albums as $album)
@@ -47,7 +47,7 @@
             </div>
             <div>
                 <label for="status_id" class="block text-sm font-medium text-gray-300 mb-2">Статус *</label>
-                <select id="status_id" name="status_id" required 
+                <select id="status_id" name="status_id" required
                         class="w-full bg-main-light border border-gray-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-violet-500">
                     @foreach($statuses as $status)
                         <option value="{{ $status->id }}" @selected(old('status_id', $track->status_id) == $status->id)>
@@ -74,11 +74,18 @@
                 <p class="text-xs text-gray-500 mt-1">Оставьте пустым, если не хотите перезаписывать текущий файл.</p>
                 @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
+            <div>
+                <label for="cover" class="block text-sm font-medium text-gray-300 mb-2">Обложка *</label>
+                <input type="file" id="cover" name="cover"
+                       class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
+                <p class="text-xs text-gray-500 mt-1">Поддерживаемые форматы: jpeg, png, webp (до 2 МБ).</p>
+                @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
             <div class="flex flex-col-reverse items-stretch gap-3 pt-4 border-t border-gray-800 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
                 <a href="{{ route('admin.tracks.index') }}" class="px-5 py-2.5 text-center text-sm text-gray-400 hover:text-white transition-colors">
                     Отмена
                 </a>
-                <button type="submit" 
+                <button type="submit"
                         class="w-full bg-[#6d5898] hover:bg-[#5825b5] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md sm:w-auto">
                     Сохранить изменения
                 </button>
