@@ -14,9 +14,7 @@ use Illuminate\View\View;
 
 class PlaylistController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index(Request $request): View
     {
         $playlists = $request
@@ -27,17 +25,13 @@ class PlaylistController extends Controller
         return view("public.playlists.index", compact("playlists"));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create(): View
     {
         return view("public.playlists.create");
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    
     public function store(StorePlaylistRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -63,9 +57,7 @@ class PlaylistController extends Controller
             ->with("success", "Плейлист создан!");
     }
 
-    /**
-     * Display the specified resource.
-     */
+    
     public function show(Playlist $playlist): View
     {
         $this->authorize("view", $playlist);
@@ -73,18 +65,14 @@ class PlaylistController extends Controller
         return view("public.playlists.show", compact("playlist"));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    
     public function edit(Playlist $playlist): View
     {
         $this->authorize("update", $playlist);
         return view("public.playlists.edit", compact("playlist"));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    
     public function update(UpdatePlaylistRequest $request, Playlist $playlist)
     {
         $this->authorize("update", $playlist);
@@ -112,9 +100,7 @@ class PlaylistController extends Controller
             ->with("success", "Плейлист обновлен!");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(Playlist $playlist)
     {
         $this->authorize("delete", $playlist);

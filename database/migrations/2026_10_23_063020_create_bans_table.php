@@ -6,15 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+    
     public function up(): void
     {
         Schema::create('bans', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('banned_by_id')->constrained('users');  // модератор/админ
+            $table->foreignId('banned_by_id')->constrained('users');  
             $table->text('reason');
             $table->timestamp('expires_at')->nullable();  
             $table->timestamps();
@@ -22,9 +20,7 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    
     public function down(): void
     {
         Schema::dropIfExists('bans');

@@ -20,10 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }));
         return { trackEls, tracks };
     };
-
-    // 1. Обычный клик по конкретному треку
     document.addEventListener("click", (e) => {
-        // Игнорируем клики по интерактивным элементам внутри карточки трека
         if (
             e.target.closest(".playlist-menu-container") ||
             e.target.closest("button") ||
@@ -42,8 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
             player.setQueue(tracks, startIndex);
         }
     });
-
-    // 2. Кнопки воспроизведения всех треков на странице (альбом / автор)
     ["play-album-btn", "play-all-author-tracks"].forEach((btnId) => {
         const btn = document.getElementById(btnId);
         if (!btn) return;
@@ -53,8 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
             player.setQueue(tracks, 0);
         });
     });
-
-    // 4. Логика меню добавления в плейлист (только по нажатию)
     let activeDropdown = null;
 
     document.addEventListener("click", (e) => {
@@ -64,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const container = btn.closest(".playlist-menu-container");
             const dropdown = container?.querySelector(".playlist-dropdown");
             if (dropdown) {
-                // Если открыто другое меню — закрываем его
                 if (activeDropdown && activeDropdown !== dropdown) {
                     activeDropdown.classList.add("hidden");
                 }
@@ -80,14 +72,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             return;
         }
-
-        // Если клик внутри выпадающего списка — не закрываем и не запускаем трек
         if (e.target.closest(".playlist-dropdown")) {
             e.stopPropagation();
             return;
         }
-
-        // Клик в любое другое место страницы — закрываем активное меню
         if (activeDropdown) {
             activeDropdown.classList.add("hidden");
             activeDropdown = null;

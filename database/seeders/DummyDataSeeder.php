@@ -13,9 +13,7 @@ use Illuminate\Support\Facades\Hash;
 
 class DummyDataSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    
     public function run(): void
     {
         $userRole = Role::firstOrCreate(["name" => "user"]);
@@ -27,7 +25,7 @@ class DummyDataSeeder extends Seeder
             Status::where("name", "published")->first() ?? Status::first();
         $draftStatus =
             Status::where("name", "draft")->first() ?? $publishedStatus;
-        // 1. Создаем 25 тестовых пользователей (для проверки пагинации users)
+        
         for ($i = 1; $i <= 25; $i++) {
             $user = User::firstOrCreate(
                 ["email" => "user{$i}@example.com"],
@@ -37,23 +35,23 @@ class DummyDataSeeder extends Seeder
                     "role_id" => $userRole->id,
                 ],
             );
-            // Нескольким пользователям выдадим тестовые баны (один бессрочный, один временный)
+            
             if ($i === 2 && $adminUser && !$user->isBanned()) {
                 $user->bans()->create([
                     "banned_by_id" => $adminUser->id,
                     "reason" => "Спам в комментариях",
-                    "expires_at" => null, // Бессрочный бан
+                    "expires_at" => null, 
                 ]);
             }
             if ($i === 3 && $adminUser && !$user->isBanned()) {
                 $user->bans()->create([
                     "banned_by_id" => $adminUser->id,
                     "reason" => "Оскорбления других участников",
-                    "expires_at" => now()->addDays(7), // Временный бан
+                    "expires_at" => now()->addDays(7), 
                 ]);
             }
         }
-        // 2. Список известных игровых композиторов
+        
         $composers = [
             [
                 "name" => "Mick Gordon",
@@ -146,13 +144,13 @@ class DummyDataSeeder extends Seeder
                     "Композитор космической оперы Mass Effect 1 & 2 и Call of Duty: Black Ops.",
             ],
         ];
-        // 3. Создаем авторов, альбомы и треки
+        
         foreach ($composers as $compData) {
             $author = Author::firstOrCreate(
                 ["name" => $compData["name"]],
                 ["bio" => $compData["bio"]],
             );
-            // Создаем по 1-2 альбома для каждого автора
+            
             for ($a = 1; $a <= 2; $a++) {
                 $album = Album::firstOrCreate(
                     [
@@ -169,7 +167,7 @@ class DummyDataSeeder extends Seeder
                         "position" => $a,
                     ],
                 );
-                // Создаем по 3-4 трека в каждом альбоме
+                
                 for ($t = 1; $t <= 4; $t++) {
                     Track::firstOrCreate(
                         [
@@ -179,10 +177,10 @@ class DummyDataSeeder extends Seeder
                         [
                             "author_id" => $author->id,
                             "status_id" => $publishedStatus->id,
-                            "duration_ms" => rand(120, 360) * 1000, // От 2 до 6 минут
-                            "file_size" => rand(4000000, 15000000), // ~4-15 МБ
+                            "duration_ms" => rand(120, 360) * 1000, 
+                            "file_size" => rand(4000000, 15000000), 
                             "mime_type" => "audio/mpeg",
-                            "storage_key" => null, // Фиктивный ключ без реального mp3 файла
+                            "storage_key" => null, 
                         ],
                     );
                 }

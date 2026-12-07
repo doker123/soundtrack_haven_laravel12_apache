@@ -20,7 +20,7 @@ use App\Http\Controllers\Public\HistoryController;
 use App\Http\Controllers\Public\FavoriteController;
 use App\Http\Controllers\Public\SearchController;
 
-// Общедоступные страницы
+
 Route::get("/", [HomeController::class, "index"])->name("home");
 Route::get("/tracks/{track}/stream", [
     AudioStreamController::class,
@@ -34,7 +34,7 @@ Route::get("albums/{album}", [PublicAlbumController::class, "show"])->name(
     "public.albums.show",
 );
 
-// Авторизация в системе
+
 Route::middleware("guest")->group(function () {
     Route::get("/login", [LoginController::class, "show"])->name("login");
     Route::post("/login", [LoginController::class, "store"]);
@@ -44,7 +44,7 @@ Route::middleware("guest")->group(function () {
     );
     Route::post("/register", [RegisterController::class, "store"]);
 });
-// Возможности пользователя в системе
+
 Route::prefix("public")
     ->name("public.")
     ->middleware("auth")
@@ -58,7 +58,7 @@ Route::prefix("public")
             "toggle",
         ])->name("favorites.toggle");
 
-        // Маршруты для управления плейлистом.
+        
         Route::resource("playlists", PlaylistController::class);
 
         Route::post("playlists/{playlist}/tracks", [
@@ -75,7 +75,7 @@ Route::prefix("public")
             "logout",
         );
 
-        // Маршруты страницы настроек.
+        
         Route::get("/settings", [SettingsController::class, "edit"])->name(
             "settings.edit",
         );
@@ -110,7 +110,7 @@ Route::prefix("public")
             "recordHistory",
         ])->name("tracks.listen");
 
-        // Обжалование бана
+        
         Route::get("banned", [PublicBanController::class, "show"])->name(
             "ban.show",
         );
@@ -119,12 +119,12 @@ Route::prefix("public")
             "appeal",
         ])->name("ban.appeal");
 
-        // История прослушиваний
+        
         Route::get("history", [HistoryController::class, "index"])->name(
             "history.index",
         );
     });
-// Админ панель системы
+
 Route::prefix("admin")
     ->name("admin.")
     ->middleware(["auth", "admin"])
@@ -147,7 +147,7 @@ Route::prefix("admin")
             "unban",
         ])->name("users.unban");
 
-        // Обработка заявок на разбан
+        
         Route::get("appeals", [AdminBanAppealController::class, "index"])->name(
             "appeals.index",
         );

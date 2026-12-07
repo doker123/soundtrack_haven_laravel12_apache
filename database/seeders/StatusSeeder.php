@@ -7,9 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class StatusSeeder extends Seeder
 {
-    /**
-         * Базовые статусы для треков/альбомов/плейлистов.
-         */
+    
     private const STATUSES = [
         ['name' => 'draft',     'display_name' => 'Черновик'],
         ['name' => 'published', 'display_name' => 'Опубликовано'],

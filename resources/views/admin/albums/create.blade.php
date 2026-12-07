@@ -1,14 +1,14 @@
 @extends('layouts.app')
 @section('title', 'Создать альбом')
 @section('content')
-<div class="max-w-3xl mx-auto px-6 py-10">
+<div class="max-w-3xl mx-auto w-full px-4 py-6 sm:px-6 sm:py-10">
     <div class="mb-6">
         <a href="{{ route('admin.albums.index') }}" class="text-xs text-gray-400 hover:text-white transition-colors">
             ← Вернуться к списку альбомов
         </a>
-        <h1 class="text-3xl font-bold text-white mt-2">Добавить альбом</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white mt-2">Добавить альбом</h1>
     </div>
-    <div class="bg-main-dark border border-gray-800 p-8 rounded-3xl shadow-xl">
+    <div class="bg-main-dark border border-gray-800 p-5 sm:p-8 rounded-3xl shadow-xl">
         <form action="{{ route('admin.albums.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
             <div>
@@ -18,7 +18,7 @@
                        placeholder="Например: Cyberpunk 2077 Original Soundtrack">
                 @error('title') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div>
                     <label for="author_id" class="block text-sm font-medium text-gray-300 mb-2">Автор (композитор) *</label>
                     <select id="author_id" name="author_id" required 
@@ -45,7 +45,7 @@
                     @error('status_id') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div>
                     <label for="release_date" class="block text-sm font-medium text-gray-300 mb-2">Дата выхода</label>
                     <input type="date" id="release_date" name="release_date" value="{{ old('release_date') }}"
@@ -73,12 +73,12 @@
                           placeholder="Краткое описание альбома или игры...">{{ old('description') }}</textarea>
                 @error('description') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
-            <div class="flex items-center justify-end gap-4 pt-4 border-t border-gray-800">
-                <a href="{{ route('admin.albums.index') }}" class="px-5 py-2.5 text-sm text-gray-400 hover:text-white transition-colors">
+            <div class="flex flex-col-reverse items-stretch gap-3 pt-4 border-t border-gray-800 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
+                <a href="{{ route('admin.albums.index') }}" class="px-5 py-2.5 text-center text-sm text-gray-400 hover:text-white transition-colors">
                     Отмена
                 </a>
                 <button type="submit" 
-                        class="bg-[#6d5898] hover:bg-[#5825b5] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md">
+                        class="w-full bg-[#6d5898] hover:bg-[#5825b5] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md sm:w-auto">
                     Создать альбом
                 </button>
             </div>

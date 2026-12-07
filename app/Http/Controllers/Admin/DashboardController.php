@@ -13,20 +13,18 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
-    /**
-     * Главная страница панели администратора со счётчиками системы.
-     */
+    
     public function index()
     {
-        // 1. Счётчики записей
+        
         $tracksCount = Track::count();
         $playlistsCount = Playlist::count();
         $albumsCount = Album::count();
         $authorsCount = Author::count();
         $usersCount = User::count();
 
-        // 2. Счётчик активных пользователей
-        // Сессия считается активной, если пользователь проявлял активность за последние 15 минут
+        
+        
         $activeThreshold = now()->subMinutes(15)->timestamp;
 
         $onlineUsersCount = DB::table('sessions')
@@ -35,12 +33,12 @@ class DashboardController extends Controller
             ->distinct('user_id')
             ->count('user_id');
 
-        // Количество не заблокированных (активных по статусу) пользователей
+        
         $unbannedUsersCount = User::whereDoesntHave('bans', function ($q) {
             $q->active();
         })->count();
 
-        // Дополнительно: ожидающие рассмотрения апелляции
+        
         $pendingAppealsCount = BanAppeal::where('status', 'pending')->count();
 
         return view('admin.dashboard.index', compact(

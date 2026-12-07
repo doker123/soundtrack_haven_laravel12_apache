@@ -41,7 +41,7 @@ class BanAppealController extends Controller
             'admin_comment' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        // 1. Снимаем активный бан
+        
         $ban = $appeal->ban;
         if ($ban && $ban->isActive()) {
             $ban->update([
@@ -49,7 +49,7 @@ class BanAppealController extends Controller
             ]);
         }
 
-        // 2. Обновляем статус апелляции
+        
         $appeal->update([
             'status' => 'approved',
             'reviewed_by_id' => $request->user()->id,

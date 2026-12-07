@@ -5,10 +5,7 @@ export function toggleDropdown(btnId, menuId) {
     if (!btn || !menu) return;
 
     const isCurrentlyHidden = menu.classList.contains("hidden");
-    // Ищем стрелку внутри конкретной нажатой кнопки
     const arrow = btn.querySelector(".dropdown-arrow");
-
-    // Закрываем все остальные открытые меню
     document.querySelectorAll(".dropdown-menu").forEach((otherMenu) => {
         if (otherMenu.id !== menuId) {
             otherMenu.classList.add("hidden");
@@ -56,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         window.addEventListener('resize', () => {
-            if (window.matchMedia('(min-width: 768px)').matches) {
+            if (window.matchMedia('(min-width: 1024px)').matches) {
                 closeMobileMenu();
             }
         });
@@ -70,16 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
             toggleDropdown('admin-btn', 'admin-menu');
         });
     }
-
-    // Закрытие при клике мимо открытого дропдауна
     document.addEventListener('click', (event) => {
         if (!event.target.closest('.relative')) {
             document.querySelectorAll('.dropdown-menu').forEach((menu) => menu.classList.add('hidden'));
             document.querySelectorAll('.dropdown-arrow').forEach((arrow) => arrow.classList.remove('rotate-180'));
         }
     });
-
-    // Закрытие по Escape
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             document.querySelectorAll('.dropdown-menu').forEach((menu) => menu.classList.add('hidden'));
@@ -88,3 +81,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+

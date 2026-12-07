@@ -9,9 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    /**
-     * Страница избранных треков пользователя.
-     */
+    
     public function index()
     {
         $tracks = Auth::user()
@@ -22,9 +20,7 @@ class FavoriteController extends Controller
         return view('public.favorites.index', compact('tracks'));
     }
 
-    /**
-     * Добавить/убрать трек из избранного (toggle).
-     */
+    
     public function toggle(Track $track)
     {
         $user = Auth::user();

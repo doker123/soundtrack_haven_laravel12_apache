@@ -1,6 +1,6 @@
 <footer class="bg-sidebar-bg border-t border-gray-800/80 text-slate-200 text-sm mt-auto pb-28 pt-12">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div class="flex flex-col gap-3">
                 <a href="{{ route('home') }}" class="text-3xl font-extrabold text-white hover:text-violet-500 transition-colors tracking-wider">
                     Soundtrack<span class="text-violet-500">Haven</span>
@@ -38,9 +38,9 @@
                 </ul>
             </div>
         </div>
-        <div class="border-t border-gray-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white">
-            <span>© {{ date('Y') }} Soundtrack Haven. Некоммерческий игровой проект.</span>
-            <span>Сделано с любовью к игровой музыке</span>
+        <div class="border-t border-gray-800/80 pt-6 flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-white">
+            <span class="max-w-full">© {{ date('Y') }} Soundtrack Haven. Некоммерческий игровой проект.</span>
+            <span class="max-w-full">Сделано с любовью к игровой музыке</span>
         </div>
     </div>
 </footer>

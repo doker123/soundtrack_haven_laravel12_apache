@@ -13,9 +13,7 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index(Request $request): View
     {
         $query = User::with([
@@ -23,7 +21,7 @@ class UserController extends Controller
             "avatar",
             "bans" => fn($q) => $q->active(),
         ]);
-        // Поиск по имени или email
+        
         if ($search = $request->input("search")) {
             $query->where(function ($q) use ($search) {
                 $q->where("name", "like", "%{$search}%")->orWhere(
@@ -33,7 +31,7 @@ class UserController extends Controller
                 );
             });
         }
-        // Фильтр по роли
+        
         if ($roleId = $request->input("role_id")) {
             $query->where("role_id", $roleId);
         }
@@ -41,9 +39,7 @@ class UserController extends Controller
         $roles = Role::all();
         return view("admin.users.index", compact("users", "roles"));
     }
-    /**
-     * Display the specified resource.
-     */
+    
     public function show(User $user)
     {
         $user->load([
@@ -57,9 +53,7 @@ class UserController extends Controller
 
         return view("admin.users.show", compact("user"));
     }
-    /**
-     * Update the specified resource in storage.
-     */
+    
     public function update(Request $request, User $user)
     {
         $validated = $request->validate([
@@ -83,9 +77,7 @@ class UserController extends Controller
         );   
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(Request $request, User $user)
     {
         if ($user->is($request->user())) {

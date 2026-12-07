@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('title', "Пользователь: {$user->name}")
 @section('content')
-<div class="max-w-7xl mx-auto px-6 py-10">
-    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center mb-8">
+<div class="max-w-7xl mx-auto w-full px-4 py-6 sm:px-6 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-3 items-start lg:items-center mb-8">
         <div>
             <div class="flex items-center gap-2 text-xs text-violet-400 font-semibold uppercase tracking-wider mb-1">
                 <span>Панель управления</span>
@@ -11,12 +11,12 @@
                 <span>/</span>
                 <span>{{ $user->name }}</span>
             </div>
-            <h1 class="text-3xl font-extrabold text-white truncate">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white truncate">
                 {{ $user->name }}
             </h1>
         </div>
         <a href="{{ route('admin.users.index') }}"
-           class="md:justify-self-end text-sm font-semibold text-gray-300
+            class="w-full text-center lg:w-auto lg:justify-self-end text-sm font-semibold text-gray-300
                   border border-gray-700 px-4 py-2 rounded-xl hover:bg-main-light/40 transition-colors">
             ← К списку
         </a>
@@ -123,7 +123,7 @@
             <div class="bg-main-dark border border-gray-800 rounded-3xl p-6 shadow-xl">
                 <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Изменение роли</h2>
                 <form action="{{ route('admin.users.update', $user) }}" method="POST"
-                      class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-start">
+                        class="grid grid-cols-1 gap-3 items-stretch sm:grid-cols-[1fr_auto] sm:items-start">
                     @csrf
                     @method('PUT')
                     <div>
@@ -142,18 +142,18 @@
                     </div>
                     <button type="submit"
                             class="bg-[#6d5898] hover:bg-[#5825b5] text-white text-sm font-semibold
-                                   px-5 py-2.5 rounded-xl transition-all shadow-lg cursor-pointer">
+                                   w-full px-5 py-2.5 rounded-xl transition-all shadow-lg cursor-pointer sm:w-auto">
                         Сохранить
                     </button>
                 </form>
             </div>
             @if(! $activeBan)
-                <div class="bg-main-dark border border-gray-800 rounded-3xl p-6 shadow-xl">
+            <div class="bg-main-dark border border-gray-800 rounded-3xl p-5 sm:p-6 shadow-xl">
                     <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Заблокировать пользователя</h2>
                     <form action="{{ route('admin.users.ban', $user) }}" method="POST"
-                          class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        @csrf
-                        <div class="sm:col-span-2">
+                           class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                         @csrf
+                         <div class="lg:col-span-2">
                             <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">
                                 Причина бана *
                             </label>

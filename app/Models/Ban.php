@@ -16,15 +16,15 @@ class Ban extends Model
 
     public function user(): BelongsTo
     {
-        // кого забанили
-        // кого забанили
+        
+        
         return $this->belongsTo(User::class, "user_id");
     }
 
     public function bannedBy(): BelongsTo
     {
-        // кто забанил
-        // кто забанил
+        
+        
         return $this->belongsTo(User::class, "banned_by_id");
     }
 

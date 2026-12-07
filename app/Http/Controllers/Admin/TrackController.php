@@ -17,9 +17,7 @@ use App\Http\Requests\Admin\UpdateTrackRequest;
 
 class TrackController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index(): View
     {
         $tracks = Track::with(["author", "album", "status"])
@@ -29,9 +27,7 @@ class TrackController extends Controller
         return view("admin.tracks.index", compact("tracks"));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create(): View
     {
         $authors = Author::all();
@@ -44,9 +40,7 @@ class TrackController extends Controller
         );
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    
     public function store(StoreTrackRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -66,9 +60,7 @@ class TrackController extends Controller
             ->with("success", "Трек создан");
     }
 
-    /**
-     * Display the specified resource.
-     */
+    
     public function show(Track $track)
     {
         $track->load(["author", "album.author", "status"]);
@@ -76,9 +68,7 @@ class TrackController extends Controller
         return view("admin.tracks.show", compact("track"));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    
     public function edit(Track $track): View
     {
         $authors = Author::all();
@@ -91,9 +81,7 @@ class TrackController extends Controller
         );
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    
     public function update(
         UpdateTrackRequest $request,
         Track $track,
@@ -105,12 +93,12 @@ class TrackController extends Controller
                 Storage::disk("local")->delete($track->storage_key);
             }
 
-            // 2) новый файл + новые метрики
+            
             $data["storage_key"] = $file->store("tracks", "local");
             $data["mime_type"] = $file->getMimeType();
             $data["file_size"] = $file->getSize();
 
-            // 3) пересчёт длительности для нового файла
+            
             $data["duration_ms"] = $this->resolveDurationMs(
                 $data["storage_key"],
             );
@@ -123,9 +111,7 @@ class TrackController extends Controller
             ->with("success", "Трек изменён");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(Track $track): RedirectResponse
     {
         if ($track->storage_key) {

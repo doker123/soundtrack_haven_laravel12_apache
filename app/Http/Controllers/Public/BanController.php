@@ -18,7 +18,7 @@ class BanController extends Controller
 
         $activeBan = $user->bans()->active()->latest()->first();
 
-        // Получаем последнюю апелляцию пользователя по текущему бану
+        
         $latestAppeal = $activeBan 
             ? BanAppeal::where('ban_id', $activeBan->id)->latest()->first() 
             : null;
@@ -39,7 +39,7 @@ class BanController extends Controller
             return redirect()->route('home');
         }
 
-        // Проверяем, нет ли уже апелляции в статусе pending
+        
         $hasPending = BanAppeal::where('ban_id', $activeBan->id)
             ->where('status', 'pending')
             ->exists();

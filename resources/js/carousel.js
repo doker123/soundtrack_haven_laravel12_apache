@@ -40,3 +40,4 @@ document.addEventListener("DOMContentLoaded", () => {
         { prevId: "authors-prev-btn", nextId: "authors-next-btn" },
     ].forEach(setupCarousel);
 });
+

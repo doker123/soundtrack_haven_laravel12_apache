@@ -11,9 +11,7 @@ class Role extends Model
         'name',
     ];
 
-    /**
-     * Пользователи с этой ролью.
-     */
+    
     public function users(): HasMany
     {
         return $this->hasMany(User::class);

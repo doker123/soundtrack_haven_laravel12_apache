@@ -29,7 +29,7 @@ class Author extends Model
             if ($this->image && Storage::disk('public')->exists($this->image)) {
                 return Storage::disk('public')->url($this->image);
             }
-            // Дефолтная картинка-заглушка (положите её в public/images/default-avatar.svg)
+            
             return asset('images/default-avatar.svg');
         }
 

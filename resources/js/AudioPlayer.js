@@ -206,7 +206,7 @@ export default class AudioPlayer {
             body: JSON.stringify({
                 played_duration_ms: durationMs,
             }),
-            keepalive: true, // гарантирует отправку при закрытии вкладки
+            keepalive: true,
         }).catch((err) => {
             console.error("Ошибка записи истории:", err);
         });
@@ -337,8 +337,8 @@ export default class AudioPlayer {
     updateVolumeFill(percent) {
         if (!this.volumeSlider) return;
         const val = Number(percent);
-        const activeColor = "#8b5cf6"; // violet-500
-        const inactiveColor = "#374151"; // gray-700
+        const activeColor = "#8b5cf6";
+        const inactiveColor = "#374151";
         this.volumeSlider.style.background = `linear-gradient(to right, ${activeColor} 0%, ${activeColor} ${val}%, ${inactiveColor} ${val}%, ${inactiveColor} 100%)`;
     }
     setVolumeIcon(val) {
@@ -401,8 +401,9 @@ export default class AudioPlayer {
     }
     updateSeekFill(percent) {
         if (!this.seekSlider) return;
-        const activeColor = "#8b5cf6"; // violet-500
-        const inactiveColor = "#374151"; // gray-700
+        const activeColor = "#8b5cf6";
+        const inactiveColor = "#374151";
         this.seekSlider.style.background = `linear-gradient(to right, ${activeColor} 0%, ${activeColor} ${percent}%, ${inactiveColor} ${percent}%, ${inactiveColor} 100%)`;
     }
 }
+

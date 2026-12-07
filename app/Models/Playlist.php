@@ -27,13 +27,13 @@ class Playlist extends Model
         return $this->belongsTo(User::class);
     }
 
-    /** Сырые строки сводной — для манипуляции позициями. */
+    
     public function playlistTracks(): HasMany
     {
         return $this->hasMany(PlaylistTrack::class);
     }
 
-    /** Упорядоченные треки плейлиста. */
+    
     public function tracks()
     {
         return $this->belongsToMany(Track::class, 'playlist_tracks')

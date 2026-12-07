@@ -1,21 +1,21 @@
 @extends('layouts.app')
 @section('title', 'История прослушиваний')
 @section('content')
-<div class="max-w-5xl mx-auto px-6 py-10 w-full m-auto">
+<div class="max-w-5xl mx-auto px-4 py-6 pb-28 sm:px-6 sm:py-10 w-full m-auto">
     <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-white">История прослушиваний</h1>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">История прослушиваний</h1>
         <p class="text-sm text-gray-400 mt-1">Все треки, которые вы слушали</p>
     </div>
-    <div class="grid grid-cols-3 gap-4 mb-10">
-        <div class="bg-main-dark border border-gray-800 rounded-2xl p-5 flex flex-col gap-1">
+    <div class="grid grid-cols-1 gap-3 mb-8 sm:grid-cols-3 sm:gap-4 sm:mb-10">
+        <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-1">
             <span class="text-3xl font-extrabold text-violet-400">{{ number_format($totalPlays) }}</span>
             <span class="text-sm text-gray-400">всего прослушиваний</span>
         </div>
-        <div class="bg-main-dark border border-gray-800 rounded-2xl p-5 flex flex-col gap-1">
+        <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-1">
             <span class="text-3xl font-extrabold text-violet-400">{{ $uniqueTracks }}</span>
             <span class="text-sm text-gray-400">уникальных треков</span>
         </div>
-        <div class="bg-main-dark border border-gray-800 rounded-2xl p-5 flex flex-col gap-1">
+        <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-1">
             @php
                 $totalMin = (int)($totalMs / 60000);
                 $totalHours = floor($totalMin / 60);
@@ -33,7 +33,7 @@
                 $track = $entry->track;
                 $percent = $entry->listenedPercent();
             @endphp
-            <div class="bg-main-dark border border-gray-800 hover:border-violet-500/40 rounded-2xl p-3 flex items-center gap-4 transition-colors group cursor-pointer"
+            <div class="bg-main-dark border border-gray-800 hover:border-violet-500/40 rounded-2xl p-3 flex items-center gap-3 sm:gap-4 transition-colors group cursor-pointer"
                  data-track-id="{{ $track->id }}"
                  data-track-url="{{ route('tracks.stream', $track) }}"
                  data-track-title="{{ $track->title }}"
@@ -63,7 +63,7 @@
                         <span class="text-[10px] text-gray-500 shrink-0">{{ $percent }}%</span>
                     </div>
                 </div>
-                <div class="shrink-0 text-right flex flex-col items-end gap-1">
+                <div class="hidden shrink-0 text-right flex-col items-end gap-1 sm:flex">
                     <span class="text-xs font-mono text-gray-500">
                         {{ $track->duration_ms ? gmdate('i:s', (int)($track->duration_ms / 1000)) : '—' }}
                     </span>

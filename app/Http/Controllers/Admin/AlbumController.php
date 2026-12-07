@@ -14,9 +14,7 @@ use App\Http\Requests\Admin\UpdateAlbumRequest;
 
 class AlbumController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index(): View
     {
         $album = Album::with(["author", "status", "tracks"])
@@ -26,9 +24,7 @@ class AlbumController extends Controller
         return view("admin.albums.index", compact("album"));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create(): View
     {
         $authors = Author::all();
@@ -36,9 +32,7 @@ class AlbumController extends Controller
         return view("admin.albums.create", compact("authors", "statuses"));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    
     public function store(StoreAlbumRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -56,18 +50,14 @@ class AlbumController extends Controller
             ->with("success", "Альбом создан");
     }
 
-    /**
-     * Display the specified resource.
-     */
+    
     public function show(Album $album): View
     {
         $album->load(["author", "status", "tracks"]);
         return view("admin.albums.show", compact("album"));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    
     public function edit(Album $album): View
     {
         $authors = Author::all();
@@ -78,9 +68,7 @@ class AlbumController extends Controller
         );
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    
     public function update(
         UpdateAlbumRequest $request,
         Album $album,
@@ -108,9 +96,7 @@ class AlbumController extends Controller
             ->with("success", "Альбом обновлен!");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(Album $album): RedirectResponse
     {
         if (

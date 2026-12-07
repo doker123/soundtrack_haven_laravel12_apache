@@ -6,9 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+    
     public function up(): void
     {
         Schema::create('tracks', function (Blueprint $table) {
@@ -17,17 +15,15 @@ return new class extends Migration
             $table->foreignId('album_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('status_id')->constrained();
             $table->string('title');
-            $table->string('storage_key')->unique()->nullable(); // путь файла в Storage
+            $table->string('storage_key')->unique()->nullable(); 
             $table->string('mime_type', 128)->nullable();
-            $table->unsignedBigInteger('file_size')->nullable(); // ← string из схемы, теперь байты
+            $table->unsignedBigInteger('file_size')->nullable(); 
             $table->unsignedInteger('duration_ms')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    
     public function down(): void
     {
         Schema::dropIfExists('tracks');
