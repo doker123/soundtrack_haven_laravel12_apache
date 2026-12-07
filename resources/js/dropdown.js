@@ -31,6 +31,37 @@ export function toggleDropdown(btnId, menuId) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuButton = document.getElementById('mobile-menu-btn');
+    const siteMenu = document.getElementById('site-menu');
+
+    const closeMobileMenu = () => {
+        if (!mobileMenuButton || !siteMenu) return;
+
+        siteMenu.classList.add('hidden');
+        mobileMenuButton.setAttribute('aria-expanded', 'false');
+        mobileMenuButton.setAttribute('aria-label', 'Открыть меню');
+    };
+
+    if (mobileMenuButton && siteMenu) {
+        mobileMenuButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isHidden = siteMenu.classList.toggle('hidden');
+
+            mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
+            mobileMenuButton.setAttribute('aria-label', isHidden ? 'Открыть меню' : 'Закрыть меню');
+        });
+
+        siteMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.matchMedia('(min-width: 768px)').matches) {
+                closeMobileMenu();
+            }
+        });
+    }
+
     const adminBtn = document.getElementById('admin-btn');
 
     if (adminBtn) {
@@ -53,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.key === 'Escape') {
             document.querySelectorAll('.dropdown-menu').forEach((menu) => menu.classList.add('hidden'));
             document.querySelectorAll('.dropdown-arrow').forEach((arrow) => arrow.classList.remove('rotate-180'));
+            closeMobileMenu();
         }
     });
 });
