@@ -8,20 +8,17 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    
+
     public function register(): void
     {
-        
+
     }
 
-    
+
     public function boot(): void
     {
         Gate::define("admin", function (User $user) {
             return $user->hasRole("admin");
-        });
-        Gate::define("user", function (User $user) {
-            return $user->hasRole("user");
         });
     }
 }

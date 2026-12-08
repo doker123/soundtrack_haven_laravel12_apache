@@ -202,7 +202,7 @@
                         <a href="{{ route('public.authors.show', $author) }}">
                             <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col items-center text-center hover:border-violet-500/50 transition-all group">
                                 <div class="w-20 h-20 rounded-full overflow-hidden bg-gray-900 mb-3 border-2 border-gray-700 group-hover:border-violet-400 transition-colors shadow-md">
-                                    <img src="{{ $author->image_url }}"
+                                    <img src="{{ asset('storage/' . $author->image) }}"
                                          alt="{{ $author->name }}"
                                          class="w-full h-full object-cover">
                                 </div>

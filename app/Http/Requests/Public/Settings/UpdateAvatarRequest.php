@@ -2,7 +2,7 @@
 namespace App\Http\Requests\Public\Settings;
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateNameRequest extends FormRequest
+class UpdateAvatarRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -11,16 +11,16 @@ class UpdateNameRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:2', 'max:50'],
+            'avatar' => ['required', 'file', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ];
     }
     public function messages(): array
     {
         return [
-            'name.required' => 'Введите имя / никнейм.',
-            'name.string'   => 'Имя должно быть строкой.',
-            'name.min'      => 'Имя должно содержать минимум 2 символа.',
-            'name.max'      => 'Имя не должно превышать 50 символов.',
+            'avatar.required' => 'Выберите файл изображения для аватара.',
+            'avatar.image' => 'Загружаемый файл должен быть изображением.',
+            'avatar.mimes' => 'Допустимые форматы: JPG, PNG или WEBP.',
+            'avatar.max' => 'Размер изображения не должен превышать 2 МБ.',
         ];
     }
 }

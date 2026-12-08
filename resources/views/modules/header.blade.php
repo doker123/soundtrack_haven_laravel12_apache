@@ -58,7 +58,7 @@
         </nav>
         <div class="mt-3 flex flex-col items-stretch gap-1 border-t border-white/20 pt-3 lg:mt-0 lg:flex-row lg:items-center lg:gap-4 lg:border-t-0 lg:pt-0">
         @auth
-            <a href="{{route('public.settings.edit')}}" class="rounded-xl px-3 py-2 text-sm tracking-wide hover:bg-sidebar-hover hover:underline lg:max-w-30 lg:px-0 lg:py-0 lg:hover:bg-transparent">
+            <a href="{{route('public.settings.edit')}}" class="rounded-xl truncate block px-3 py-2 text-sm tracking-wide hover:bg-sidebar-hover hover:underline lg:max-w-30 lg:px-0 lg:py-0 lg:hover:bg-transparent">
                 {{ Auth::user()->name }}
             </a>
             <form action="{{ route('public.logout') }}" method="POST" class="inline">

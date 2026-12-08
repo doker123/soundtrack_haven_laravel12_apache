@@ -71,7 +71,7 @@
                 <input type="file" id="cover" name="cover"
                        class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
                 <p class="text-xs text-gray-500 mt-1">Поддерживаемые форматы: jpeg, png, webp (до 2 МБ).</p>
-                @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('cover') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div class="flex flex-col-reverse items-stretch gap-3 pt-4 border-t border-gray-800 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
                 <a href="{{ route('admin.tracks.index') }}" class="px-5 py-2.5 text-center text-sm text-gray-400 hover:text-white transition-colors">

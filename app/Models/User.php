@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
-    
+
     use HasFactory, Notifiable;
 
-    
+
     protected $fillable = [
         'name',
         'email',
@@ -26,13 +26,13 @@ class User extends Authenticatable
         'avatar_id'
     ];
 
-    
+
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    
+
     protected function casts(): array
     {
         return [
@@ -41,41 +41,41 @@ class User extends Authenticatable
         ];
     }
 
-    
+
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
-    
+
     public function avatar(): BelongsTo
     {
         return $this->belongsTo(Avatar::class);
     }
-    
+
     public function bans(): HasMany
     {
         return $this->hasMany(Ban::class);
     }
 
-    
+
     public function banAppeals(): HasMany
     {
         return $this->hasMany(BanAppeal::class);
     }
 
-    
+
     public function hasRole(string $name): bool
     {
         return $this->role?->name === $name;
     }
-    
+
     public function favoriteTracks(): BelongsToMany
     {
         return $this->belongsToMany(Track::class, 'favorites')
             ->withTimestamps()
             ->orderByPivot('created_at', 'desc');
     }
-    
+
     public function listeningHistory(): HasMany
     {
         return $this->hasMany(ListeningHistory::class)->latest('played_at');
@@ -107,7 +107,7 @@ class User extends Authenticatable
             $this->avatar->path &&
             Storage::disk($this->avatar->disk ?? 'public')->exists($this->avatar->path)
         ) {
-            return $this->avatar->url;
+            return asset('storage/' . $this->avatar->path);
         }
 
         return asset('images/default-avatar.svg');
