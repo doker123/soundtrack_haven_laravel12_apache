@@ -6,9 +6,7 @@ use App\Http\Controllers\Admin\AlbumController as AdminAlbumController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\BanAppealController as AdminBanAppealController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\LogoutController;
-use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Public\PlaylistController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\SettingsController;
@@ -36,13 +34,13 @@ Route::get("albums/{album}", [PublicAlbumController::class, "show"])->name(
 
 
 Route::middleware("guest")->group(function () {
-    Route::get("/login", [LoginController::class, "show"])->name("login");
-    Route::post("/login", [LoginController::class, "store"]);
+    Route::get("/login", [AuthController::class, "showLogin"])->name("login");
+    Route::post("/login", [AuthController::class, "login"]);
 
-    Route::get("/register", [RegisterController::class, "show"])->name(
+    Route::get("/register", [AuthController::class, "showRegister"])->name(
         "register",
     );
-    Route::post("/register", [RegisterController::class, "store"]);
+    Route::post("/register", [AuthController::class, "register"]);
 });
 
 Route::prefix("public")
@@ -71,7 +69,7 @@ Route::prefix("public")
             "removeTrack",
         ])->name("playlists.tracks.remove");
 
-        Route::post("/logout", [LogoutController::class, "destroy"])->name(
+        Route::post("/logout", [AuthController::class, "logout"])->name(
             "logout",
         );
 
