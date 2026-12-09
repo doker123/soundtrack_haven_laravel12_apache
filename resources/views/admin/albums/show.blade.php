@@ -12,7 +12,7 @@
             </a>
             <form action="{{ route('admin.albums.destroy', $album) }}" method="POST">
                 @csrf
-                @method('DELETE')
+                @method('POST')
                 <button type="submit" class="text-xs bg-red-500/10 text-red-400 hover:bg-red-500/20 px-4 py-2 rounded-xl border border-red-500/30 font-medium transition-colors cursor-pointer">
                     Удалить
                 </button>
@@ -72,7 +72,7 @@
                         </a>
                         <form action="{{ route('admin.tracks.destroy', $track) }}" method="POST">
                             @csrf
-                            @method('DELETE')
+                            @method('POST')
                             <button type="submit" class="text-xs text-red-400 hover:underline cursor-pointer">
                                 Удалить
                             </button>

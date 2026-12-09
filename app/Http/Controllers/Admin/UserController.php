@@ -3,43 +3,31 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Role;
-use App\Models\Ban;
 use App\Http\Requests\Admin\BanUserRequest;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\Admin\UpdateUserRoleRequest;
+use App\Models\Role;
+use App\Models\User;
+use App\Service\Admin\UserManagementService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Http\Requests\Admin\UserIndexRequest;
+use App\Service\Admin\UserSearchService;
 
 class UserController extends Controller
 {
-    
-    public function index(Request $request): View
+
+    public function index(UserIndexRequest $request, UserSearchService $userSearchService,): View
     {
-        $query = User::with([
-            "role",
-            "avatar",
-            "bans" => fn($q) => $q->active(),
-        ]);
-        
-        if ($search = $request->input("search")) {
-            $query->where(function ($q) use ($search) {
-                $q->where("name", "like", "%{$search}%")->orWhere(
-                    "email",
-                    "like",
-                    "%{$search}%",
-                );
-            });
-        }
-        
-        if ($roleId = $request->input("role_id")) {
-            $query->where("role_id", $roleId);
-        }
-        $users = $query->latest()->paginate(15)->withQueryString();
+        $users = $userSearchService->search(
+                $request->validated(),
+        );
+
         $roles = Role::all();
+
         return view("admin.users.index", compact("users", "roles"));
     }
-    
+
     public function show(User $user)
     {
         $user->load([
@@ -50,35 +38,31 @@ class UserController extends Controller
             "listeningHistory.track.author",
         ]);
         $roles = Role::all();
+        $activeBan = $user->activeBan();
 
-        return view("admin.users.show", compact("user"));
+        return view("admin.users.show", compact("user", "roles", "activeBan"));
     }
-    
-    public function update(Request $request, User $user)
+
+    public function update(UpdateUserRoleRequest $request, User $user, UserManagementService $userService,)
     {
-        $validated = $request->validate([
-            "role_id" => ["required", "exists:roles,id"],
-        ]);
-        
-        if (
-            $user->is($request->user()) &&
-            $user->hasRole("admin") &&
-            $validated["role_id"] != $user->role_id
-        ) {
-            return back()->with(
-                "error",
-                "Вы не можете изменить роль собственного аккаунта.",
-            );
+        $error = $userService->updateRole(
+            $user,
+            $request->user(),
+            (int) $request->validated('role_id'),
+        );
+
+        if ($error) {
+            return back()->with('error', $error);
         }
-        $user->update(["role_id" => $validated["role_id"]]);
+
         return back()->with(
             "success",
             "Роль пользователя {$user->name} обновлена.",
-        );   
+        );
     }
 
-    
-    public function destroy(Request $request, User $user)
+
+    public function destroy(Request $request, User $user, )
     {
         if ($user->is($request->user())) {
             return back()->with("error", "Нельзя удалить самого себя.");
@@ -91,37 +75,28 @@ class UserController extends Controller
             ->with("success", "Пользователь удален.");
     }
 
-    public function ban(BanUserRequest $request, User $user)
+    public function ban(BanUserRequest $request, User $user, UserManagementService $userService,)
     {
-        if ($user->is($request->user())) {
-            return back()->with("error", "Нельзя забанить самого себя.");
+        $error = $userService->ban(
+                $user,
+                $request->user(),
+                $request->validated(),
+        );
+
+        if ($error) {
+                return back()->with('error', $error);
         }
 
-        if ($user->hasRole("admin")) {
-            return back()->with("error", "Нельзя забанить администратора.");
-        }
-
-        if ($user->isBanned()) {
-            return back()->with("error", "Пользователь уже забанен.");
-        }
-        $user->bans()->create([
-            "banned_by_id" => $request->user()->id,
-            "reason" => $request->validated("reason"),
-            "expires_at" => $request->validated("expires_at") ?? null,
-        ]);
         return back()->with("success", "Пользователь {$user->name} забанен.");
     }
 
-    public function unban(Request $request, User $user)
+    public function unban(Request $request, User $user, UserManagementService $userService,)
     {
-        $activeBan = $user->activeBan();
-        
-        if (!$activeBan) {
-            return back()->with("error", "У пользователя нет активного бана.");
+        $error = $userService->unban($user);
+        if ($error) {
+                return back()->with('error', $error);
         }
 
-        $activeBan->update(["expires_at" => now()]);
-        
         return back()->with("success", "Бан пользователя {$user->name} снят.");
     }
 }

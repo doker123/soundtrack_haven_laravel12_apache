@@ -7,13 +7,13 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTrackRequest extends FormRequest
 {
-    
+
     public function authorize(): bool
     {
         return (bool) $this->user()?->hasRole("admin");
     }
 
-    
+
     public function rules(): array
     {
         return [
@@ -21,11 +21,9 @@ class StoreTrackRequest extends FormRequest
             "author_id" => ["required", "integer", "exists:authors,id"],
             "album_id" => ["required", "integer", "exists:albums,id"],
             "status_id" => ["required", "integer", "exists:statuses,id"],
-            "cover" => ["required", "file", 'mimes:jpg,png,jpeg,webp', "max:2080"],
             "release_date" => ["nullable", "date"],
             "description" => ["nullable", "string"],
             "position" => ["nullable", "integer", "min:0", "max:255"],
-
             'audio' => ['required', 'file', 'mimes:mp3,wav,flac,ogg', 'max:51200'],
         ];
     }

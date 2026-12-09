@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ReviewBanAppealRequest;
 use App\Models\BanAppeal;
+use App\Service\Admin\BanAppealService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -31,51 +34,32 @@ class BanAppealController extends Controller
         return view('admin.appeals.index', compact('appeals', 'status', 'counts'));
     }
 
-    public function approve(Request $request, BanAppeal $appeal)
+    public function approve(ReviewBanAppealRequest $request, BanAppeal $appeal, BanAppealService $appealService,)
     {
-        if (!$appeal->isPending()) {
-            return back()->with('error', 'Эта апелляция уже была рассмотрена ранее.');
-        }
+        $error = $appealService->approve(
+                $appeal,
+                $request->user(),
+                $request->validated('admin_comment'),
+            );
 
-        $validated = $request->validate([
-            'admin_comment' => ['nullable', 'string', 'max:1000'],
-        ]);
-
-        
-        $ban = $appeal->ban;
-        if ($ban && $ban->isActive()) {
-            $ban->update([
-                'expires_at' => now(),
-            ]);
-        }
-
-        
-        $appeal->update([
-            'status' => 'approved',
-            'reviewed_by_id' => $request->user()->id,
-            'admin_comment' => $validated['admin_comment'] ?? 'Апелляция одобрена. Бан снят.',
-            'reviewed_at' => now(),
-        ]);
+            if ($error) {
+                return back()->with('error', $error);
+            }
 
         return back()->with('success', "Пользователь {$appeal->user->name} успешно разбанен.");
     }
 
-    public function reject(Request $request, BanAppeal $appeal)
+    public function reject(ReviewBanAppealRequest $request, BanAppeal $appeal, BanAppealService $appealService,)
     {
-        if (!$appeal->isPending()) {
-            return back()->with('error', 'Эта апелляция уже была рассмотрена ранее.');
+        $error = $appealService->reject(
+            $appeal,
+            $request->user(),
+            $request->validated('admin_comment'),
+        );
+
+        if ($error) {
+            return back()->with('error', $error);
         }
-
-        $validated = $request->validate([
-            'admin_comment' => ['nullable', 'string', 'max:1000'],
-        ]);
-
-        $appeal->update([
-            'status' => 'rejected',
-            'reviewed_by_id' => $request->user()->id,
-            'admin_comment' => $validated['admin_comment'] ?? 'В разбане отказано.',
-            'reviewed_at' => now(),
-        ]);
 
         return back()->with('success', "Апелляция пользователя {$appeal->user->name} отклонена.");
     }

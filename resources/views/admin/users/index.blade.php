@@ -75,9 +75,6 @@
         </div>
         <div class="space-y-3 px-3 py-3 lg:space-y-0 lg:divide-y lg:divide-gray-800/80 lg:px-0 lg:py-0">
             @forelse($users as $user)
-                @php
-                    $activeBan = $user->bans->first(fn ($b) => $b->isActive());
-                @endphp
                 <div class="flex flex-col gap-3 rounded-2xl border border-white bg-main-dark px-4 py-4 hover:bg-main-light/30 transition-colors text-sm sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4 lg:rounded-none lg:border-0 lg:py-3.5">
                     <div class="lg:col-span-1">
                         <img src="{{ $user->avatar?->url ?? asset('images/default-avatar.svg') }}"
@@ -129,7 +126,7 @@
                         </a>
                         <form action="{{ route('admin.users.destroy', $user) }}" method="POST">
                             @csrf
-                            @method('DELETE')
+                            @method('POST')
                             <button type="submit"
                                     class="text-xs text-red-400 hover:text-red-300 hover:underline cursor-pointer">
                                 Удалить

@@ -6,7 +6,7 @@
         ← К моим плейлистам
     </a>
     <div class="flex flex-col md:flex-row gap-8 items-start bg-main-dark border border-gray-800 p-8 rounded-3xl mb-8 shadow-xl">
-        <img src="{{ $playlist->cover_url }}" alt="{{ $playlist->title }}" class="w-52 h-52 object-cover rounded-2xl shadow-xl shrink-0 border border-gray-700 bg-gray-900">
+        <img src="{{ asset('storage/' . $playlist->cover_path) }}" alt="{{ $playlist->title }}" class="w-52 h-52 object-cover rounded-2xl shadow-xl shrink-0 border border-gray-700 bg-gray-900">
         <div class="flex-1">
             <span class="inline-block px-3 py-1 bg-violet-950 text-violet-300 text-xs font-semibold rounded-full border border-violet-800 mb-3">
                 {{ $playlist->is_public ? 'Публичный плейлист' : 'Приватный плейлист' }}
@@ -23,7 +23,7 @@
                     </a>
                     <form action="{{ route('public.playlists.destroy', $playlist) }}" method="POST">
                         @csrf
-                        @method('DELETE')
+                        @method('POST')
                         <button type="submit" class="text-xs bg-red-500/10 text-red-400 hover:bg-red-500/20 px-4 py-2 rounded-xl border border-red-500/30 cursor-pointer">
                             Удалить
                         </button>
@@ -54,7 +54,7 @@
                         <div class="col-span-1 text-right" onclick="event.stopPropagation()">
                             <form action="{{ route('public.playlists.tracks.remove', [$playlist, $track]) }}" method="POST">
                                 @csrf
-                                @method('DELETE')
+                                @method('POST')
                                 <button type="submit" class="text-xs text-red-400 hover:text-red-300 p-1 cursor-pointer" title="Убрать из плейлиста">
                                     ✕
                                 </button>

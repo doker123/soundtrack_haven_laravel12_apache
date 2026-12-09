@@ -6,15 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Album;
 use App\Models\Status;
 use App\Models\Author;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use App\Http\Requests\Admin\StoreAlbumRequest;
 use App\Http\Requests\Admin\UpdateAlbumRequest;
+use App\Service\Admin\AlbumService;
 
 class AlbumController extends Controller
 {
-    
+
     public function index(): View
     {
         $album = Album::with(["author", "status", "tracks"])
@@ -24,7 +24,7 @@ class AlbumController extends Controller
         return view("admin.albums.index", compact("album"));
     }
 
-    
+
     public function create(): View
     {
         $authors = Author::all();
@@ -32,32 +32,28 @@ class AlbumController extends Controller
         return view("admin.albums.create", compact("authors", "statuses"));
     }
 
-    
-    public function store(StoreAlbumRequest $request): RedirectResponse
+
+    public function store(StoreAlbumRequest $request, AlbumService $albumService,): RedirectResponse
     {
-        $data = $request->validated();
+        $album = $albumService->create(
+            $request->validated(),
+            $request->file('cover_path'),
+        );
 
-        if ($request->hasFile("cover_path")) {
-            $data["cover_path"] = $request
-                ->file("cover_path")
-                ->store("covers/albums", "public");
-        }
-
-        $album = Album::create($data);
 
         return redirect()
             ->route("admin.albums.show", $album)
             ->with("success", "Альбом создан");
     }
 
-    
+
     public function show(Album $album): View
     {
         $album->load(["author", "status", "tracks"]);
         return view("admin.albums.show", compact("album"));
     }
 
-    
+
     public function edit(Album $album): View
     {
         $authors = Author::all();
@@ -68,45 +64,24 @@ class AlbumController extends Controller
         );
     }
 
-    
-    public function update(
-        UpdateAlbumRequest $request,
-        Album $album,
-    ): RedirectResponse {
-        $data = $request->validated();
-        if ($request->hasFile("cover_path")) {
-            if (
-                $album->cover_path &&
-                Storage::disk("public")->exists($album->cover_path)
-            ) {
-                Storage::disk("public")->delete($album->cover_path);
-            }
 
-            $data["cover_path"] = $request
-                ->file("cover_path")
-                ->store("covers/albums", "public");
-        } else {
-            unset($data["cover_path"]);
-        }
-
-        $album->update($data);
+    public function update(UpdateAlbumRequest $request, Album $album, AlbumService $albumService,): RedirectResponse
+    {
+        $albumService->update(
+            $album,
+            $request->validated(),
+            $request->file('cover_path'),
+        );
 
         return redirect()
             ->route("admin.albums.show", $album)
             ->with("success", "Альбом обновлен!");
     }
 
-    
-    public function destroy(Album $album): RedirectResponse
-    {
-        if (
-            $album->cover_path &&
-            Storage::disk("public")->exists($album->cover_path)
-        ) {
-            Storage::disk("public")->delete($album->cover_path);
-        }
 
-        $album->delete();
+    public function destroy(Album $album, AlbumService $albumService,): RedirectResponse
+    {
+        $albumService->delete($album);
 
         return redirect()
             ->route("admin.albums.index")

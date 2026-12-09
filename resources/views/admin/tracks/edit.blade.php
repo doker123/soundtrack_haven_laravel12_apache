@@ -11,7 +11,7 @@
     <div class="bg-main-dark border border-gray-800 p-5 sm:p-8 rounded-3xl shadow-xl">
         <form action="{{ route('admin.tracks.update', $track) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
-            @method('PUT')
+            @method('POST')
             <div>
                 <label for="title" class="block text-sm font-medium text-gray-300 mb-2">Название трека *</label>
                 <input type="text" id="title" name="title" value="{{ old('title', $track->title) }}" required
@@ -72,13 +72,6 @@
                 <input type="file" id="audio" name="audio" accept="audio/*"
                        class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
                 <p class="text-xs text-gray-500 mt-1">Оставьте пустым, если не хотите перезаписывать текущий файл.</p>
-                @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label for="cover" class="block text-sm font-medium text-gray-300 mb-2">Обложка *</label>
-                <input type="file" id="cover" name="cover"
-                       class="w-full text-sm text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700 cursor-pointer border border-gray-700 rounded-xl bg-main-light p-1">
-                <p class="text-xs text-gray-500 mt-1">Поддерживаемые форматы: jpeg, png, webp (до 2 МБ).</p>
                 @error('audio') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div class="flex flex-col-reverse items-stretch gap-3 pt-4 border-t border-gray-800 sm:flex-row sm:items-center sm:justify-end sm:gap-4">

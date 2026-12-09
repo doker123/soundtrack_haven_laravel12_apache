@@ -38,7 +38,7 @@
                     @if($user->avatar)
                         <form action="{{ route('public.settings.avatar.delete') }}" method="POST">
                             @csrf
-                            @method('DELETE')
+                            @method('POST')
                             <button type="submit" class="text-xs text-red-400 hover:text-red-300 hover:underline cursor-pointer">
                                 Удалить фото
                             </button>
@@ -56,7 +56,7 @@
                     @endif
                     <form action="{{ route('public.settings.name.update') }}" method="POST" class="space-y-4">
                         @csrf
-                        @method('PATCH')
+                        @method('POST')
                         <div>
                             <input type="text"
                                    name="name"
@@ -84,7 +84,7 @@
                     @endif
                     <form action="{{ route('public.settings.email.update') }}" method="POST" class="space-y-4">
                         @csrf
-                        @method('PATCH')
+                        @method('POST')
                         <div>
                             <input type="email"
                                    name="email"
@@ -112,7 +112,7 @@
                     @endif
                     <form action="{{ route('public.settings.password.update') }}" method="POST" class="space-y-4">
                         @csrf
-                        @method('PATCH')
+                        @method('POST')
                         <div>
                             <label class="block text-xs text-gray-400 mb-1">Текущий пароль</label>
                             <input type="password"

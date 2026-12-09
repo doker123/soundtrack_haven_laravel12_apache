@@ -12,7 +12,7 @@
             </a>
             <form action="{{ route('admin.authors.destroy', $author) }}" method="POST"">
                 @csrf
-                @method('DELETE')
+                @method('POST')
                 <button type="submit" class="text-xs bg-red-500/10 text-red-400 hover:bg-red-500/20 px-4 py-2 rounded-xl border border-red-500/30 font-medium cursor-pointer">
                     Удалить
                 </button>

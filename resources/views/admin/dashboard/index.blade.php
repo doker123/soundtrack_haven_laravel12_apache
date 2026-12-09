@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    {{-- Сетка основных счетчиков --}}
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {{-- 1. Треки --}}
         <a href="{{ route('admin.tracks.index') }}" class="group bg-main-dark border border-gray-800 hover:border-violet-500/50 rounded-2xl p-6 transition-all duration-200 shadow-lg flex flex-col justify-between">

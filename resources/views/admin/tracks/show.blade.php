@@ -12,7 +12,7 @@
             </a>
             <form action="{{ route('admin.tracks.destroy', $track) }}" method="POST">
                 @csrf
-                @method('DELETE')
+                @method('POST')
                 <button type="submit" class="text-xs bg-red-500/10 text-red-400 hover:bg-red-500/20 px-4 py-2 rounded-xl border border-red-500/30 font-medium cursor-pointer">
                     Удалить
                 </button>
@@ -21,8 +21,8 @@
     </div>
     <div class="bg-main-dark border border-gray-800 p-8 rounded-3xl shadow-xl">
         <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-6">
-            <img src="{{ $track->album?->cover_url ?? asset('img/default-cover.png') }}" 
-                 alt="{{ $track->title }}" 
+            <img src="{{ $track->album?->cover_url ?? asset('img/default-cover.png') }}"
+                 alt="{{ $track->title }}"
                  class="w-44 h-44 rounded-2xl object-cover shadow-xl border border-gray-700 bg-gray-900 shrink-0">
             <div class="flex-1 text-center sm:text-left">
                 <span class="text-xs font-semibold px-2.5 py-1 bg-violet-950 text-violet-300 rounded-full border border-violet-800">

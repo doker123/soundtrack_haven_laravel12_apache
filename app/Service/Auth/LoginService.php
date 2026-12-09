@@ -10,7 +10,7 @@ class LoginService
     {
         if (!Auth::attempt($credentials, $remember)) {
             throw ValidationException::withMessages([
-                'email' => [__('auth.failed')],
+                'email' => ['Ошибка в написании почты и пароля.'],
             ]);
         }
         request()->session()->regenerate();

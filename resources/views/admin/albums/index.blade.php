@@ -66,7 +66,7 @@
                         </a>
                         <form action="{{ route('admin.albums.destroy', $item) }}" method="POST">
                             @csrf
-                            @method('DELETE')
+                            @method('POST')
                             <button type="submit" class="text-xs text-red-400 hover:text-red-300 transition-colors p-1.5 hover:bg-red-400/10 rounded-lg cursor-pointer" title="Удалить">
                                 Удалить
                             </button>

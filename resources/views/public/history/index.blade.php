@@ -16,11 +16,6 @@
             <span class="text-sm text-gray-400">уникальных треков</span>
         </div>
         <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-1">
-            @php
-                $totalMin = (int)($totalMs / 60000);
-                $totalHours = floor($totalMin / 60);
-                $remainMin  = $totalMin % 60;
-            @endphp
             <span class="text-3xl font-extrabold text-violet-400">
                 {{ $totalHours > 0 ? $totalHours . 'ч ' : '' }}{{ $remainMin }}м
             </span>
@@ -29,43 +24,39 @@
     </div>
     <div class="flex flex-col gap-2">
         @forelse($history as $entry)
-            @php
-                $track = $entry->track;
-                $percent = $entry->listenedPercent();
-            @endphp
             <div class="bg-main-dark border border-gray-800 hover:border-violet-500/40 rounded-2xl p-3 flex items-center gap-3 sm:gap-4 transition-colors group cursor-pointer"
-                 data-track-id="{{ $track->id }}"
-                 data-track-url="{{ route('tracks.stream', $track) }}"
-                 data-track-title="{{ $track->title }}"
-                 data-track-author="{{ $track->author?->name ?? 'Неизвестный автор' }}"
-                 data-track-cover="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
-                 data-track-duration="{{ $track->duration_ms ? (int)($track->duration_ms / 1000) : 0 }}">
+                 data-track-id="{{ $entry->track->id }}"
+                 data-track-url="{{ route('tracks.stream', $entry->track) }}"
+                 data-track-title="{{ $entry->track->title }}"
+                 data-track-author="{{ $entry->track->author?->name ?? 'Неизвестный автор' }}"
+                 data-track-cover="{{ $entry->track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                 data-track-duration="{{ $entry->track->duration_ms ? (int)($entry->track->duration_ms / 1000) : 0 }}">
                 <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-900 shrink-0 border border-gray-700/60">
                     <img src="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
-                         alt="{{ $track->title }}"
+                         alt="{{ $entry->track->title }}"
                          class="w-full h-full object-cover">
                 </div>
                 <div class="flex-1 min-w-0">
                     <h4 class="font-semibold text-white text-sm truncate group-hover:text-violet-300 transition-colors">
-                        {{ $track->title }}
+                        {{ $entry->track->title }}
                     </h4>
                     <p class="text-xs text-gray-400 truncate mt-0.5">
                         {{ $track->author?->name ?? '—' }}
-                        @if($track->album)
-                            · <span class="text-gray-500">{{ $track->album->title }}</span>
+                        @if($entry->track->album)
+                            · <span class="text-gray-500">{{ $entry->track->album->title }}</span>
                         @endif
                     </p>
                     <div class="mt-1.5 flex items-center gap-2">
                         <div class="flex-1 h-1 bg-gray-700 rounded-full overflow-hidden">
                             <div class="h-full bg-violet-500 rounded-full transition-all"
-                                 style="width: {{ $percent }}%"></div>
+                                 style="width: {{ $entry->listened_percent }}%"></div>
                         </div>
-                        <span class="text-[10px] text-gray-500 shrink-0">{{ $percent }}%</span>
+                        <span class="text-[10px] text-gray-500 shrink-0">{{$entry->listened_percent}}%</span>
                     </div>
                 </div>
                 <div class="hidden shrink-0 text-right flex-col items-end gap-1 sm:flex">
                     <span class="text-xs font-mono text-gray-500">
-                        {{ $track->duration_ms ? gmdate('i:s', (int)($track->duration_ms / 1000)) : '—' }}
+                        {{$entry->track->duration_ms ? gmdate('i:s', (int)($entry->track->duration_ms / 1000)) : '—' }}
                     </span>
                     <span class="text-[11px] text-gray-600" title="{{ $entry->played_at->format('d.m.Y H:i:s') }}">
                         {{ $entry->played_at->diffForHumans() }}

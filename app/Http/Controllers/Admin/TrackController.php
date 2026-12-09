@@ -7,17 +7,15 @@ use App\Models\Track;
 use App\Models\Album;
 use App\Models\Status;
 use App\Models\Author;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use FFMpeg\FFProbe;
-use Illuminate\Support\Facades\Log;
 use App\Http\Requests\Admin\StoreTrackRequest;
 use App\Http\Requests\Admin\UpdateTrackRequest;
+use App\Service\Admin\TrackService;
 
 class TrackController extends Controller
 {
-    
+
     public function index(): View
     {
         $tracks = Track::with(["author", "album", "status"])
@@ -27,7 +25,7 @@ class TrackController extends Controller
         return view("admin.tracks.index", compact("tracks"));
     }
 
-    
+
     public function create(): View
     {
         $authors = Author::all();
@@ -40,27 +38,20 @@ class TrackController extends Controller
         );
     }
 
-    
-    public function store(StoreTrackRequest $request): RedirectResponse
+
+    public function store(StoreTrackRequest $request, TrackService $trackService): RedirectResponse
     {
-        $data = $request->validated();
-
-        $cover = $request->file("cover");
-        $file = $request->file("audio");
-
-        $data["storage_key"] = $file->store("tracks", "local");
-        $data["mime_type"] = $file->getMimeType();
-        $data["file_size"] = $file->getSize();
-        $data["duration_ms"] = $this->resolveDurationMs($data["storage_key"]);
-
-        $track = Track::create($data);
+        $track = $trackService->create(
+                $request->validated(),
+                $request->file('audio'),
+        );
 
         return redirect()
             ->route("admin.tracks.show", $track)
             ->with("success", "Трек создан");
     }
 
-    
+
     public function show(Track $track)
     {
         $track->load(["author", "album.author", "status"]);
@@ -68,7 +59,7 @@ class TrackController extends Controller
         return view("admin.tracks.show", compact("track"));
     }
 
-    
+
     public function edit(Track $track): View
     {
         $authors = Author::all();
@@ -81,67 +72,27 @@ class TrackController extends Controller
         );
     }
 
-    
-    public function update(
-        UpdateTrackRequest $request,
-        Track $track,
-    ): RedirectResponse {
-        $data = $request->validated();
 
-        if ($file = $request->file("audio")) {
-            if ($track->storage_key) {
-                Storage::disk("local")->delete($track->storage_key);
-            }
-
-            
-            $data["storage_key"] = $file->store("tracks", "local");
-            $data["mime_type"] = $file->getMimeType();
-            $data["file_size"] = $file->getSize();
-
-            
-            $data["duration_ms"] = $this->resolveDurationMs(
-                $data["storage_key"],
-            );
-        }
-
-        $track->update($data);
+    public function update(UpdateTrackRequest $request, Track $track, TrackService $trackService): RedirectResponse
+    {
+        $trackService->update(
+            $track,
+            $request->validated(),
+            $request->file('audio'),
+        );
 
         return redirect()
             ->route("admin.tracks.show", $track)
             ->with("success", "Трек изменён");
     }
 
-    
-    public function destroy(Track $track): RedirectResponse
-    {
-        if ($track->storage_key) {
-            Storage::disk("local")->delete($track->storage_key);
-        }
 
-        $track->delete();
+    public function destroy(Track $track, TrackService $trackService,): RedirectResponse
+    {
+        $trackService->delete($track);
+
         return redirect()
             ->route("admin.tracks.index")
             ->with("success", "Трек удален!");
-    }
-    private function resolveDurationMs(string $storageKey): ?int
-    {
-        try {
-            $ffprobe = FFProbe::create([
-                "ffprobe.binaries" => env("FFPROBE_BINARIES", "ffprobe"),
-            ]);
-
-            $seconds = (float) $ffprobe
-                ->format(Storage::disk("local")->path($storageKey))
-                ->get("duration");
-
-            return (int) round($seconds * 1000);
-        } catch (\Throwable $e) {
-            Log::warning("FFProbe не смог прочитать длительность", [
-                "file" => $storageKey,
-                "error" => $e->getMessage(),
-            ]);
-
-            return null;
-        }
     }
 }

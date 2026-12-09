@@ -60,7 +60,6 @@
                     </div>
                 </div>
             </div>
-            @php $activeBan = $user->activeBan(); @endphp
             <div class="bg-main-dark border border-gray-800 rounded-3xl p-6 shadow-xl">
                 <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Статус аккаунта</h2>
                 @if($activeBan)
@@ -110,7 +109,7 @@
                 <h2 class="text-xs font-semibold text-red-400 uppercase tracking-wider mb-3">Опасная зона</h2>
                 <form action="{{ route('admin.users.destroy', $user) }}" method="POST">
                     @csrf
-                    @method('DELETE')
+                    @method('POST')
                     <button type="submit"
                             class="w-full border border-red-500/60 text-red-400 text-sm font-semibold
                                    px-4 py-2.5 rounded-xl hover:bg-red-950/40 transition-colors cursor-pointer">
@@ -125,12 +124,12 @@
                 <form action="{{ route('admin.users.update', $user) }}" method="POST"
                         class="grid grid-cols-1 gap-3 items-stretch sm:grid-cols-[1fr_auto] sm:items-start">
                     @csrf
-                    @method('PUT')
+                    @method('POST')
                     <div>
                         <select name="role_id"
                                 class="w-full bg-main-light/40 border border-gray-700 rounded-xl px-3 py-2.5
                                        text-sm text-white focus:border-violet-500 focus:outline-none">
-                            @foreach($roles ?? \App\Models\Role::all() as $role)
+                            @foreach($roles as $role)
                                 <option value="{{ $role->id }}" @selected(old('role_id', $user->role_id) == $role->id)>
                                     {{ $role->name }}
                                 </option>

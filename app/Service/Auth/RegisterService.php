@@ -10,15 +10,15 @@ class RegisterService
 {
     public function attemptRegistration(array $data): User
     {
-        return DB::transaction(function () use ($data) {
-            $user = User::create([
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'password' => Hash::make($data['password']),
-                'role_id' => DB::table('roles')->where('name', 'user')->value('id'),
-            ]);
-            request()->session()->regenerate();
-            return $user;
-        });
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role_id' => 2,
+        ]);
+
+        request()->session()->regenerate();
+
+        return $user;
     }
 }

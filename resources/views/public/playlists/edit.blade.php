@@ -13,7 +13,7 @@
         <div class="bg-main-dark border border-gray-800 p-8 rounded-3xl shadow-xl">
             <form action="{{ route('public.playlists.update', $playlist) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
-                @method('PUT')
+                @method('POST')
 
                 <div>
                     <label for="title" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">

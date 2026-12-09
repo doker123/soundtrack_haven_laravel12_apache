@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Service\Auth\LoginService;
 use App\Service\Auth\RegisterService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Service\Auth\LogoutService;
 
 class AuthController extends Controller
 {
@@ -18,14 +19,14 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(LoginService $loginService): RedirectResponse
+    public function login(LoginService $loginService, LoginRequest $request): RedirectResponse
     {
+        
         $loginService->attemptLogin(
-            request()->only(['email', 'password']),
-            request()->boolean('remember'),
+            $request->validated()
         );
 
-        if (auth()->user()?->hasRole('admin')) {
+        if (auth()->user()->hasRole('admin')) {
             return redirect()->intended(route('admin.dashboard'));
         }
 
@@ -37,21 +38,14 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    public function register(
-        RegisterRequest $request,
-        RegisterService $registerService,
-    ): RedirectResponse {
+    public function register(RegisterRequest $request, RegisterService $registerService,): RedirectResponse {
         $registerService->attemptRegistration($request->validated());
-
         return redirect()->route('home');
     }
 
-    public function logout(Request $request): RedirectResponse
+    public function logout(LogoutService $logoutService, Request $request): RedirectResponse
     {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
+        $logoutService->logout($request);
         return redirect('/');
     }
 }

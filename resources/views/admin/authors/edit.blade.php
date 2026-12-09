@@ -11,7 +11,7 @@
     <div class="bg-main-dark border border-gray-800 p-5 sm:p-8 rounded-3xl shadow-xl">
         <form action="{{ route('admin.authors.update', $author) }}" method="POST" class="space-y-6">
             @csrf
-            @method('PUT')
+            @method('POST')
             <div>
                 <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Имя автора *</label>
                 <input type="text" id="name" name="name" value="{{ old('name', $author->name) }}" required
@@ -28,7 +28,7 @@
                 <a href="{{ route('admin.authors.index') }}" class="px-5 py-2.5 text-center text-sm text-gray-400 hover:text-white transition-colors">
                     Отмена
                 </a>
-                <button type="submit" 
+                <button type="submit"
                         class="w-full bg-[#6d5898] hover:bg-[#5825b5] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-md sm:w-auto">
                     Сохранить изменения
                 </button>

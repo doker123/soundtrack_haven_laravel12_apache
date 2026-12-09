@@ -21,7 +21,7 @@
         @forelse($playlists as $playlist)
             <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/50 transition-all group">
                 <a href="{{ route('public.playlists.show', $playlist) }}" class="overflow-hidden rounded-xl mb-3 block aspect-square bg-gray-900">
-                    <img src="{{ $playlist->cover_url }}" alt="{{ $playlist->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <img src="{{ asset('storage/' . $playlist->cover_path) }}" alt="{{ $playlist->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </a>
                 <h3 class="font-bold text-white text-base truncate">
                     <a href="{{ route('public.playlists.show', $playlist) }}" class="hover:text-violet-300 transition-colors">

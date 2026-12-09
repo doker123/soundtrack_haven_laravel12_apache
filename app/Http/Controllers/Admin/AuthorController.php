@@ -3,16 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Author;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
-use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Admin\StoreAuthorRequest;
 use App\Http\Requests\Admin\UpdateAuthorRequest;
+use App\Models\Author;
+use App\Service\Admin\AuthorService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class AuthorController extends Controller
 {
-    
     public function index(): View
     {
         $authors = Author::withCount(["albums", "tracks"])
@@ -22,31 +21,22 @@ class AuthorController extends Controller
         return view("admin.authors.index", compact("authors"));
     }
 
-    
     public function create(): View
     {
         return view("admin.authors.create");
     }
 
-    
-    public function store(StoreAuthorRequest $request): RedirectResponse
+    public function store(StoreAuthorRequest $request, AuthorService $authorService,): RedirectResponse
     {
-        $data = $request->validated();
-
-        if ($request->hasFile("image")) {
-            $data["image"] = $request
-                ->file("image")
-                ->store("authors", "public");
-        }
-
-        $author = Author::create($data);
-
+        $author = $authorService->create(
+            $request->validated(),
+            $request->file("image"),
+        );
         return redirect()
             ->route("admin.authors.show", $author)
             ->with("success", "Автор создан");
     }
 
-    
     public function show(Author $author): View
     {
         $author->load([
@@ -56,45 +46,26 @@ class AuthorController extends Controller
         return view("admin.authors.show", compact("author"));
     }
 
-    
     public function edit(Author $author): View
     {
         return view("admin.authors.edit", compact("author"));
     }
 
-    
-    public function update(
-        UpdateAuthorRequest $request,
-        Author $author,
-    ): RedirectResponse {
-        $data = $request->validated();
-
-        if ($request->hasFile("image")) {
-            if (
-                $author->image &&
-                Storage::disk("public")->exists($author->image)
-            ) {
-                Storage::disk("public")->delete($author->image);
-            }
-            $data["image"] = $request
-                ->file("image")
-                ->store("authors", "public");
-        }
-        $author->update($data);
+    public function update(UpdateAuthorRequest $request, Author $author, AuthorService $authorService,): RedirectResponse {
+        $authorService->update(
+            $author,
+            $request->validated(),
+            $request->file("image"),
+        );
 
         return redirect()
             ->route("admin.authors.show", $author)
             ->with("success", "Обновлено");
     }
 
-    
-    public function destroy(Author $author): RedirectResponse
+    public function destroy(Author $author, AuthorService $authorService,): RedirectResponse
     {
-        if ($author->image && Storage::disk("public")->exists($author->image)) {
-            Storage::disk("public")->delete($author->image);
-        }
-
-        $author->delete();
+        $authorService->delete($author);
 
         return redirect()
             ->route("admin.authors.index")
