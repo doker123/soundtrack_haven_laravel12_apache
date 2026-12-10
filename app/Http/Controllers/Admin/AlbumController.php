@@ -49,10 +49,10 @@ class AlbumController extends Controller
 
     public function edit(Album $album, AlbumService $albumService): View
     {
-        return view(
-            "admin.albums.edit",
-            compact("album", $albumService->getFormData()),
-        );
+        return view('admin.albums.edit', [
+                'album' => $album,
+                ...$albumService->getFormData(),
+        ]);
     }
 
 
