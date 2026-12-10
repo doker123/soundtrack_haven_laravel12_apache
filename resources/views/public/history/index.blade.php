@@ -32,7 +32,7 @@
                  data-track-cover="{{ $entry->track->album?->coverUrl()}}"
                  data-track-duration="{{ $entry->track->duration_ms ? (int)($entry->track->duration_ms / 1000) : 0 }}">
                 <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-900 shrink-0 border border-gray-700/60">
-                    <img src="{{ $track->album?->coverUrl())}}"
+                    <img src="{{ $entry->album?->coverUrl()}}"
                          alt="{{ $entry->track->title }}"
                          class="w-full h-full object-cover">
                 </div>
