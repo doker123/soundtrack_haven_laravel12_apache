@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ReviewBanAppealRequest;
 use App\Models\BanAppeal;
 use App\Service\Admin\BanAppealService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -15,13 +16,21 @@ class BanAppealController extends Controller
     {
         $status = $request->input('status', 'pending');
 
-        $appeals = $appealService->getPaginatedAppeals($status, 15);
+        if (! in_array($status, ['pending', 'approved', 'rejected', 'all'], true)) {
+                $status = 'pending';
+        }
+
+        $appeals = $appealService->getPaginatedAppeals($status);
         $counts = $appealService->getStatusCounts();
 
-        return view('admin.appeals.index', compact('appeals', 'status', 'counts'));
+        return view('admin.appeals.index', [
+            'appeals' => $appeals,
+            'status' => $status,
+            'counts' => $counts,
+        ]);
     }
 
-    public function approve(ReviewBanAppealRequest $request, BanAppeal $appeal, BanAppealService $appealService,)
+    public function approve(ReviewBanAppealRequest $request, BanAppeal $appeal, BanAppealService $appealService): RedirectResponse
     {
         $error = $appealService->approve(
                 $appeal,
@@ -36,7 +45,7 @@ class BanAppealController extends Controller
         return back()->with('success', "Пользователь {$appeal->user->name} успешно разбанен.");
     }
 
-    public function reject(ReviewBanAppealRequest $request, BanAppeal $appeal, BanAppealService $appealService,)
+    public function reject(ReviewBanAppealRequest $request, BanAppeal $appeal, BanAppealService $appealService,): RedirectResponse
     {
         $error = $appealService->reject(
             $appeal,

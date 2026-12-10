@@ -11,13 +11,23 @@ class BanAppealService
 {
     public function getPaginatedAppeals(?string $status = 'pending', int $perPage = 15): LengthAwarePaginator
     {
-        $query = BanAppeal::with(['user.avatar', 'ban.bannedBy', 'reviewedBy']);
+        $query = BanAppeal::query()
+            ->with([
+                'user.avatar',
+                'ban.bannedBy',
+                'reviewedBy',
+            ])
+            ->latest('created_at');
 
-        if ($status && in_array($status, ['pending', 'approved', 'rejected'])) {
+        if (
+            $status !== null &&
+            $status !== 'all' &&
+            in_array($status, ['pending', 'approved', 'rejected'], true)
+        ) {
             $query->where('status', $status);
         }
 
-        return $query->latest()
+        return $query
             ->paginate($perPage)
             ->withQueryString();
     }
@@ -41,24 +51,29 @@ class BanAppealService
         ];
     }
 
-    public function approve(BanAppeal $appeal, User $admin, ?string $comment = null): ?string
+    public function approve(BanAppeal $appeal, User $admin,?string $comment = null): ?string
     {
         if (! $appeal->isPending()) {
             return 'Эта апелляция уже была рассмотрена ранее.';
         }
+
+        DB::transaction(function () use ($appeal, $admin, $comment): void {
             $ban = $appeal->ban;
+
             if ($ban && $ban->isActive()) {
                 $ban->update([
                     'expires_at' => now(),
                 ]);
             }
+
             $appeal->update([
                 'status' => 'approved',
                 'reviewed_by_id' => $admin->id,
-                'admin_comment' => $comment
-                    ?: 'Апелляция одобрена. Бан снят.',
+                'admin_comment' => $comment ?: 'Апелляция одобрена. Бан снят.',
                 'reviewed_at' => now(),
             ]);
+        });
+
         return null;
     }
 
@@ -71,10 +86,10 @@ class BanAppealService
         $appeal->update([
             'status' => 'rejected',
             'reviewed_by_id' => $admin->id,
-            'admin_comment' => $comment
-                ?: 'В разбане отказано.',
+            'admin_comment' => $comment ?: 'В разбане отказано.',
             'reviewed_at' => now(),
         ]);
+
         return null;
     }
 }
