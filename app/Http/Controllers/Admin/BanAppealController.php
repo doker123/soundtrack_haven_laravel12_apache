@@ -6,30 +6,17 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ReviewBanAppealRequest;
 use App\Models\BanAppeal;
 use App\Service\Admin\BanAppealService;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BanAppealController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, BanAppealService $appealService): View
     {
         $status = $request->input('status', 'pending');
 
-        $query = BanAppeal::with(['user.avatar', 'ban.bannedBy', 'reviewedBy']);
-
-        if ($status && in_array($status, ['pending', 'approved', 'rejected'])) {
-            $query->where('status', $status);
-        }
-
-        $appeals = $query->latest()->paginate(15)->withQueryString();
-
-        $counts = [
-            'all' => BanAppeal::count(),
-            'pending' => BanAppeal::where('status', 'pending')->count(),
-            'approved' => BanAppeal::where('status', 'approved')->count(),
-            'rejected' => BanAppeal::where('status', 'rejected')->count(),
-        ];
+        $appeals = $appealService->getPaginatedAppeals($status, 15);
+        $counts = $appealService->getStatusCounts();
 
         return view('admin.appeals.index', compact('appeals', 'status', 'counts'));
     }

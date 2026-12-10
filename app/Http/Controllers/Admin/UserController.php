@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\BanUserRequest;
 use App\Http\Requests\Admin\UpdateUserRoleRequest;
-use App\Models\Role;
 use App\Models\User;
 use App\Service\Admin\UserManagementService;
 use Illuminate\Http\RedirectResponse;
@@ -19,28 +18,16 @@ class UserController extends Controller
 
     public function index(UserIndexRequest $request, UserSearchService $userSearchService,): View
     {
-        $users = $userSearchService->search(
-                $request->validated(),
-        );
+        $users = $userSearchService->search($request->validated());
+        $roles = $userSearchService->getRoles();
+        $activeBans = $userSearchService->getActiveBans($users);
 
-        $roles = Role::all();
-
-        return view("admin.users.index", compact("users", "roles"));
+        return view("admin.users.index", compact("users", "roles", "activeBans"));
     }
 
-    public function show(User $user)
+    public function show(User $user, UserManagementService $userService): View
     {
-        $user->load([
-            "role",
-            "avatar",
-            "bans.bannedBy",
-            "favoriteTracks.author",
-            "listeningHistory.track.author",
-        ]);
-        $roles = Role::all();
-        $activeBan = $user->activeBan();
-
-        return view("admin.users.show", compact("user", "roles", "activeBan"));
+        return view('admin.users.show', $userService->getUserDetails($user));
     }
 
     public function update(UpdateUserRoleRequest $request, User $user, UserManagementService $userService,)
@@ -62,17 +49,17 @@ class UserController extends Controller
     }
 
 
-    public function destroy(Request $request, User $user, )
+    public function destroy(Request $request, User $user, UserManagementService $userService): RedirectResponse
     {
-        if ($user->is($request->user())) {
-            return back()->with("error", "Нельзя удалить самого себя.");
+        $error = $userService->delete($user, $request->user());
+
+        if ($error) {
+            return back()->with('error', $error);
         }
 
-        $user->delete();
-
         return redirect()
-            ->route("admin.users.index")
-            ->with("success", "Пользователь удален.");
+            ->route('admin.users.index')
+            ->with('success', 'Пользователь удален.');
     }
 
     public function ban(BanUserRequest $request, User $user, UserManagementService $userService,)

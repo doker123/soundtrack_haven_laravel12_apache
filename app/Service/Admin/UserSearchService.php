@@ -4,9 +4,15 @@ namespace App\Service\Admin;
 
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-
+use Illuminate\Database\Eloquent\Collection;
+use App\Models\Role;
 class UserSearchService
 {
+    public function getRoles(): Collection
+    {
+        return Role::all();
+    }
+
     public function search(array $filters): LengthAwarePaginator
     {
         $query = User::with([
@@ -33,5 +39,15 @@ class UserSearchService
             ->latest()
             ->paginate(15)
             ->withQueryString();
+    }
+    public function getActiveBans(LengthAwarePaginator $users): array
+    {
+        $activeBans = [];
+
+        foreach ($users as $user) {
+            $activeBans[$user->id] = $user->bans->first();
+        }
+
+        return $activeBans;
     }
 }

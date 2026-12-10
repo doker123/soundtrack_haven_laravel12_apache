@@ -15,7 +15,7 @@
                     </div>
                 @endif
                 <div class="flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-6">
-                    <img src="{{ $user->getAvatar() }}"
+                    <img src="{{ $user->getAvatarUrl() }}"
                          alt="{{ $user->name }}"
                          class="w-20 h-20 rounded-full object-cover border-2 border-violet-500/40 bg-gray-900 shadow-md shrink-0">
                     <div class="flex-1 w-full">

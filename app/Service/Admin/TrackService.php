@@ -3,13 +3,37 @@
 namespace App\Service\Admin;
 
 use App\Models\Track;
+use App\Models\Album;
+use App\Models\Author;
+use App\Models\Status;
 use FFMpeg\FFProbe;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class TrackService
 {
+    public function getPaginatedTracks(int $perPage = 20): LengthAwarePaginator
+    {
+        return Track::with(['author', 'album', 'status'])
+            ->latest()
+            ->paginate($perPage);
+    }
+
+    public function getFormData(): array
+    {
+        return [
+            'authors' => Author::orderBy('name')->get(),
+            'albums' => Album::orderBy('title')->get(),
+            'statuses' => Status::all(),
+        ];
+    }
+    public function getTrackDetails(Track $track): Track
+    {
+        return $track->load(['author', 'album.author', 'status']);
+    }
+
     public function create(array $data, UploadedFile $audio,): Track
     {
         $storageKey = $audio->store('tracks', 'local');

@@ -12,11 +12,9 @@ use Illuminate\View\View;
 
 class AuthorController extends Controller
 {
-    public function index(): View
+    public function index(AuthorService $authorService): View
     {
-        $authors = Author::withCount(["albums", "tracks"])
-            ->latest()
-            ->paginate(15);
+        $authors = $authorService->getPaginatedAuthors(15);
 
         return view("admin.authors.index", compact("authors"));
     }
@@ -37,13 +35,10 @@ class AuthorController extends Controller
             ->with("success", "Автор создан");
     }
 
-    public function show(Author $author): View
+    public function show(Author $author, AuthorService $authorService): View
     {
-        $author->load([
-            "albums" => fn($q) => $q->with("status")->orderBy("position"),
-        ]);
-
-        return view("admin.authors.show", compact("author"));
+        $author = $authorService->getAuthorWithAlbums($author);
+        return view('admin.authors.show', compact('author'));
     }
 
     public function edit(Author $author): View

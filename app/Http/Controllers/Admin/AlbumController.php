@@ -4,8 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Album;
-use App\Models\Status;
-use App\Models\Author;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use App\Http\Requests\Admin\StoreAlbumRequest;
@@ -15,21 +13,16 @@ use App\Service\Admin\AlbumService;
 class AlbumController extends Controller
 {
 
-    public function index(): View
+    public function index(AlbumService $albumService): View
     {
-        $album = Album::with(["author", "status", "tracks"])
-            ->latest()
-            ->paginate(12);
-
+        $album = $albumService->getPaginatedAlbum(12);
         return view("admin.albums.index", compact("album"));
     }
 
 
-    public function create(): View
+    public function create(AlbumService $albumService): View
     {
-        $authors = Author::all();
-        $statuses = Status::all();
-        return view("admin.albums.create", compact("authors", "statuses"));
+        return view('admin.albums.create', $albumService->getFormData());
     }
 
 
@@ -47,20 +40,18 @@ class AlbumController extends Controller
     }
 
 
-    public function show(Album $album): View
+    public function show(Album $album, AlbumService $albumService): View
     {
-        $album->load(["author", "status", "tracks"]);
+        $album = $albumService->getAlbumDetails($album);
         return view("admin.albums.show", compact("album"));
     }
 
 
-    public function edit(Album $album): View
+    public function edit(Album $album, AlbumService $albumService): View
     {
-        $authors = Author::all();
-        $statuses = Status::all();
         return view(
             "admin.albums.edit",
-            compact("album", "authors", "statuses"),
+            compact("album", $albumService->getFormData()),
         );
     }
 

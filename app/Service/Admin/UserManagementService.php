@@ -3,10 +3,28 @@
 namespace App\Service\Admin;
 
 use App\Models\User;
+use App\Models\Role;
 
 class UserManagementService
 {
-    public function updateRole(User $user, User $admin, int $roleId, ): ?string 
+    public function getUserDetails(User $user): array
+    {
+        $user->load([
+            'role',
+            'avatar',
+            'bans.bannedBy',
+            'favoriteTracks.author',
+            'listeningHistory.track.author',
+        ]);
+
+        return [
+            'user' => $user,
+            'roles' => Role::all(),
+            'activeBan' => $user->activeBan(),
+        ];
+    }
+
+    public function updateRole(User $user, User $admin, int $roleId, ): ?string
     {
         if (
             $user->is($admin) &&
@@ -23,7 +41,7 @@ class UserManagementService
         return null;
     }
 
-    public function delete( User $user, User $admin,): ?string 
+    public function delete( User $user, User $admin,): ?string
     {
         if ($user->is($admin)) {
             return 'Нельзя удалить самого себя.';
@@ -34,7 +52,7 @@ class UserManagementService
         return null;
     }
 
-    public function ban(User $user, User $admin, array $data,): ?string 
+    public function ban(User $user, User $admin, array $data,): ?string
     {
         if ($user->is($admin)) {
             return 'Нельзя заблокировать самого себя.';

@@ -100,16 +100,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Playlist::class)->latest();
     }
-    public function getAvatar(): string
+    public function getAvatarUrl(): ?string
     {
-        if (
-            $this->avatar &&
-            $this->avatar->path &&
-            Storage::disk($this->avatar->disk ?? 'public')->exists($this->avatar->path)
-        ) {
-            return asset('storage/' . $this->avatar->path);
+        if ($this->avatar && $this->avatar->path) {
+            return asset('storage/' . ltrim($this->avatar->path, '/'));
         }
 
-        return asset('images/default-avatar.svg');
+        return null;
     }
 }

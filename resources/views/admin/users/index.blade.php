@@ -98,12 +98,12 @@
                     </div>
                     <div class="lg:col-span-3">
                         <span class="mr-1 text-xs text-gray-500 lg:hidden">Статус:</span>
-                        @if($activeBan)
+                        @if($activeBan = $activeBans[$user->id] ?? null)
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold
-                                         bg-red-950/60 text-red-300 border border-red-500/40">
-                                <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
-                                Забанен
-                            </span>
+                     bg-red-950/60 text-red-300 border border-red-500/40">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+            Забанен
+        </span>
                             <div class="text-[11px] text-gray-500 mt-1 truncate" title="{{ $activeBan->reason }}">
                                 @if($activeBan->expires_at)
                                     до {{ $activeBan->expires_at->format('d.m.Y H:i') }}
@@ -113,10 +113,10 @@
                             </div>
                         @else
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold
-                                         bg-emerald-950/60 text-emerald-300 border border-emerald-500/40">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                Активен
-                            </span>
+                     bg-emerald-950/60 text-emerald-300 border border-emerald-500/40">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Активен
+        </span>
                         @endif
                     </div>
                     <div class="flex flex-wrap items-center justify-start gap-x-4 gap-y-1 lg:col-span-2 lg:justify-end">

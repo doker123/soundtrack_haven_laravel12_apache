@@ -16,26 +16,17 @@ use App\Service\Admin\TrackService;
 class TrackController extends Controller
 {
 
-    public function index(): View
+    public function index(TrackService $trackService): View
     {
-        $tracks = Track::with(["author", "album", "status"])
-            ->latest()
-            ->paginate(20);
+        $tracks = $trackService->getPaginatedTracks(20);
 
         return view("admin.tracks.index", compact("tracks"));
     }
 
 
-    public function create(): View
+    public function create(TrackService $trackService): View
     {
-        $authors = Author::all();
-        $albums = Album::all();
-        $statuses = Status::all();
-
-        return view(
-            "admin.tracks.create",
-            compact("authors", "albums", "statuses"),
-        );
+        return view('admin.tracks.create', $trackService->getFormData());
     }
 
 
@@ -52,24 +43,19 @@ class TrackController extends Controller
     }
 
 
-    public function show(Track $track)
+    public function show(Track $track, TrackService $trackService): View
     {
-        $track->load(["author", "album.author", "status"]);
-
-        return view("admin.tracks.show", compact("track"));
+        $track = $trackService->getTrackDetails($track);
+        return view('admin.tracks.show', compact('track'));
     }
 
 
-    public function edit(Track $track): View
+    public function edit(Track $track, TrackService $trackService): View
     {
-        $authors = Author::all();
-        $albums = Album::all();
-        $statuses = Status::all();
-
-        return view(
-            "admin.tracks.edit",
-            compact("track", "albums", "authors", "statuses"),
-        );
+        return view('admin.tracks.edit', [
+            'track' => $track,
+            ...$trackService->getFormData(),
+        ]);
     }
 
 

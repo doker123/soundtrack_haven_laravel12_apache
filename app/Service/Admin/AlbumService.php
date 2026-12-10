@@ -3,11 +3,33 @@
 namespace App\Service\Admin;
 
 use App\Models\Album;
+use App\Models\Status;
+use App\Models\Author;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Storage;
 
 class AlbumService
 {
+    public function getPaginatedAlbum(int $perPage = 12):LengthAwarePaginator
+    {
+        return Album::with(["author", "status", "tracks"])
+            ->latest()
+            ->paginate(12);
+    }
+
+    public function getFormData(): array
+    {
+        return [
+            'authors' => Author::orderBy('name')->get(),
+            'statuses' => Status::all(),
+        ];
+    }
+    public function getAlbumDetails(Album $album): Album
+    {
+        return $album->load(['author', 'status', 'tracks']);
+    }
+
     public function create(array $data, ?UploadedFile $cover = null,): Album {
             if ($cover) {
                 $data['cover_path'] = $cover->store(
