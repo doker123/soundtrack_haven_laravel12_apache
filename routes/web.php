@@ -80,7 +80,7 @@ Route::prefix("public")
 
 Route::prefix("admin")
     ->name("admin.")
-    ->middleware(["auth", "admin"])
+    ->middleware(["auth", "can:admin"])
     ->group(function () {
         Route::get("/", [AdminDashboardController::class, "index"])->name("dashboard");
 
