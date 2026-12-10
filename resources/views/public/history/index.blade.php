@@ -32,7 +32,7 @@
                  data-track-cover="{{ $entry->track->album?->coverUrl()}}"
                  data-track-duration="{{ $entry->track->duration_ms ? (int)($entry->track->duration_ms / 1000) : 0 }}">
                 <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-900 shrink-0 border border-gray-700/60">
-                    <img src="{{ $entry->album?->coverUrl()}}"
+                    <img src="{{ $entry->track?->album?->coverUrl()}}"
                          alt="{{ $entry->track->title }}"
                          class="w-full h-full object-cover">
                 </div>
@@ -41,7 +41,7 @@
                         {{ $entry->track->title }}
                     </h4>
                     <p class="text-xs text-gray-400 truncate mt-0.5">
-                        {{ $track->author?->name ?? '—' }}
+                        {{ $entry->track->author?->name ?? '—' }}
                         @if($entry->track->album)
                             · <span class="text-gray-500">{{ $entry->track->album->title }}</span>
                         @endif
