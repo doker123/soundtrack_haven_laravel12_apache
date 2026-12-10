@@ -28,4 +28,17 @@ class Avatar extends Model
     {
         return $this->hasMany(Author::class);
     }
+    public function url(): string
+    {
+        $disk = $this->disk ?: 'public';
+
+        if (
+            $this->path &&
+            Storage::disk($disk)->exists($this->path)
+        ) {
+            return Storage::disk($disk)->url($this->path);
+        }
+
+        return asset('images/default-avatar.svg');
+    }
 }

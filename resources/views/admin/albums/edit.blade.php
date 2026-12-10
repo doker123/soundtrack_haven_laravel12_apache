@@ -62,7 +62,7 @@
             <div>
                 <label class="block text-sm font-medium text-gray-300 mb-2">Обложка</label>
                 <div class="flex flex-col items-start gap-4 p-4 bg-main-light/50 border border-gray-700 rounded-2xl mb-3 sm:flex-row sm:items-center sm:gap-5">
-                    <img src="{{ $album->cover_url }}" alt="{{ $album->title }}" class="w-20 h-20 object-cover rounded-xl border border-gray-600 bg-gray-900">
+                    <img src="{{ $album->coverUrl() }}" alt="{{ $album->title }}" class="w-20 h-20 object-cover rounded-xl border border-gray-600 bg-gray-900">
                     <div class="text-xs text-gray-400">
                         <p class="font-medium text-white mb-1">Текущая обложка</p>
                         <p>Загрузите новый файл ниже, если хотите заменить текущую обложку.</p>

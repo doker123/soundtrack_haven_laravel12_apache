@@ -49,7 +49,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800/80 pb-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-11 h-11 rounded-xl bg-gray-900 border border-gray-700 overflow-hidden shrink-0">
-                            <img src="{{ $appeal->user->avatar_url ?? asset('images/default-avatar.svg') }}"
+                            <img src="{{ $appeal->user->avatarUrl() }}"
                                  alt="{{ $appeal->user->name }}"
                                  class="w-full h-full object-cover">
                         </div>

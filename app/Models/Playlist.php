@@ -27,30 +27,34 @@ class Playlist extends Model
         return $this->belongsTo(User::class);
     }
 
-    
+
     public function playlistTracks(): HasMany
     {
         return $this->hasMany(PlaylistTrack::class);
     }
 
-    
+
     public function tracks()
     {
         return $this->belongsToMany(Track::class, 'playlist_tracks')
             ->withPivot('position')
             ->orderByPivot('position');
     }
-    
+
     public function scopePublic(Builder $query): Builder
     {
         return $query->where('is_public', true);
     }
 
-    public function getCoverUrlAttribute(): string
+    public function coverUrl(): string
     {
-        if ($this->cover_path && Storage::disk('public')->exists($this->cover_path)) {
+        if (
+            $this->cover_path &&
+            Storage::disk('public')->exists($this->cover_path)
+        ) {
             return Storage::disk('public')->url($this->cover_path);
         }
+
         return asset('images/default-cover.svg');
     }
 }

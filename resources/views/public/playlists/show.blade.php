@@ -40,7 +40,7 @@
                      data-track-url="{{ route('tracks.stream', $track) }}"
                      data-track-title="{{ $track->title }}"
                      data-track-author="{{ $track->author?->name ?? '—' }}"
-                     data-track-cover="{{ $track->album?->cover_url ?? $playlist->cover_url }}"
+                     data-track-cover="{{ $track->album?->coverUrl()}}"
                      data-track-duration="{{ $track->duration_ms ? (int)($track->duration_ms / 1000) : 0 }}">
                     <div class="col-span-1 text-gray-500 font-mono text-center">{{ $index + 1 }}</div>
                     <div class="col-span-5 font-semibold text-white truncate group-hover:text-violet-400 transition-colors">

@@ -6,31 +6,35 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-
+    
     public function up(): void
     {
         Schema::create('avatars', function (Blueprint $table) {
             $table->id();
             $table->string('original_name');
-            $table->string('extension', 16);
-            $table->unsignedBigInteger('file_size');
-            $table->string('disk')->default('public');
-            $table->string('path');
+            $table->string('extension', 16);           
+            $table->unsignedBigInteger('file_size');   
+            $table->string('disk')->default('public'); 
+            $table->string('path');                    
             $table->timestamps();
         });
 
         Schema::table('users', function (Blueprint $table) {
             $table->foreignId('avatar_id')
-                ->nullable()
+                ->nullable()      
                 ->after('role_id')
                 ->constrained()
-                ->nullOnDelete();
+                ->nullOnDelete(); 
         });
     }
 
-
+    
     public function down(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('avatar_id');
+        });
+
         Schema::dropIfExists('avatars');
     }
 };

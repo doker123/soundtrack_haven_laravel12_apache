@@ -35,7 +35,7 @@
         <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-6">
             <div class="bg-main-dark border border-gray-800 rounded-3xl p-6 shadow-xl
                         grid grid-cols-[auto_1fr] gap-4 items-center">
-                <img src="{{ $user->avatar?->url ?? asset('images/default-avatar.svg') }}"
+                <img src="{{ $user->avatarUrl()}}"
                      alt="{{ $user->name }}"
                      class="w-16 h-16 rounded-full object-cover border border-gray-700 bg-gray-900">
                 <div class="min-w-0">

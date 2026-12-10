@@ -5,50 +5,29 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
+use App\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    
     public function run(): void
     {
-        $this->call(RoleSeeder::class);
-        $this->call(StatusSeeder::class);
+        $this->call([RoleSeeder::class, StatusSeeder::class]);
         $this->createAdmin();
-
-        
     }
 
-    
     private function createAdmin(): void
-    {
-        $email = env('ADMIN_EMAIL', 'admin@example.com');
+        {
+            $adminRole = Role::firstOrCreate(['name' => 'admin']);
 
-        
-        if (User::query()->where('email', $email)->exists()) {
-            return;
+            User::firstOrCreate(
+                ['email' => env('ADMIN_EMAIL', 'admin@example.com')],
+                [
+                    'name' => env('ADMIN_NAME', 'Admin'),
+                    'password' =>(string) env('ADMIN_PASSWORD', 'change-me'),
+                    'role_id' => Role::where('name', 'admin')->value('id'),
+                ]
+            );
         }
-
-        
-        $adminRole = DB::table('roles')->where('name', 'admin')->first();
-        if ($adminRole) {
-            $adminRoleId = $adminRole->id;
-        } else {
-            $adminRoleId = DB::table('roles')->insertGetId([
-                'name' => 'admin',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
-
-        User::create([
-            'name' => env('ADMIN_NAME', 'Admin'),
-            'email' => $email,
-            'password' => Hash::make((string) env('ADMIN_PASSWORD', 'change-me')),
-            'role_id' => $adminRoleId,
-        ]);
-    }
 }

@@ -44,13 +44,26 @@ class Album extends Model
     {
         return $query->whereHas('status', fn ($q) => $q->where('name', 'published'));
     }
-
-    public function getCoverUrlAttribute(): string
+    
+    public function coverUrl(): string
     {
-        if ($this->cover_path && Storage::disk('public')->exists($this->cover_path)) {
-            return Storage::url($this->cover_path);
+        if (
+            $this->cover_path &&
+            Storage::disk('public')->exists($this->cover_path)
+        ) {
+            return Storage::disk('public')->url($this->cover_path);
         }
+    
         return asset('images/default-cover.svg');
     }
+
+    // public function getCoverUrlAttribute(): string
+    // {
+    //     if ($this->cover_path && Storage::disk('public')->exists($this->cover_path)) {
+    //         return Storage::url($this->cover_path);
+    //     }
+    //     return asset('images/default-cover.svg');
+    // }
+    
 
 }

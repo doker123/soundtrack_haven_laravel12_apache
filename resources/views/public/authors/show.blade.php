@@ -4,7 +4,7 @@
 <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-12">
     <div class="flex flex-col md:flex-row items-center md:items-start gap-8 bg-main-dark border border-gray-800 rounded-3xl p-6 md:p-8">
         <div class="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden bg-gray-900 shrink-0 border-4 border-gray-800 shadow-2xl">
-            <img src="{{ $author->image_url }}"
+            <img src="{{ $author->imageUrl()}}"
                  alt="{{ $author->name }}"
                  class="w-full h-full object-cover">
         </div>
@@ -49,12 +49,12 @@
                      data-track-url="{{ route('tracks.stream', $track) }}"
                      data-track-title="{{ $track->title }}"
                      data-track-author="{{ $author->name }}"
-                     data-track-cover="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                     data-track-cover="{{ $track->album?->coverUrl()}}"
                      data-track-duration="{{ $track->duration_ms ? (int)($track->duration_ms / 1000) : 0 }}">
                     <div class="flex items-center gap-4 min-w-0">
                         <span class="text-gray-500 w-6 text-center font-mono text-sm shrink-0">{{ $index + 1 }}</span>
                         <div class="w-10 h-10 rounded-lg overflow-hidden bg-gray-900 shrink-0 border border-gray-700/60">
-                            <img src="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                            <img src="{{ $track->album?->coverUrl()}}"
                                  alt="{{ $track->title }}"
                                  class="w-full h-full object-cover">
                         </div>
@@ -138,7 +138,7 @@
             @forelse($author->albums as $album)
                 <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/50 transition-all group shadow-lg">
                     <a href="{{ route('public.albums.show', $album) }}" class="overflow-hidden rounded-xl mb-3 aspect-square bg-gray-900 block">
-                        <img src="{{ $album->cover_url }}"
+                        <img src="{{ $album->coverUrl() }}"
                              alt="{{ $album->title }}"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </a>

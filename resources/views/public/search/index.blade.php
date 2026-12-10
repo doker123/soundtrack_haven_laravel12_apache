@@ -108,11 +108,11 @@
                              data-track-url="{{ route('tracks.stream', $track) }}"
                              data-track-title="{{ $track->title }}"
                              data-track-author="{{ $track->author?->name ?? 'Неизвестный автор' }}"
-                             data-track-cover="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                             data-track-cover="{{ $track->album?->coverUrl()}}"
                              data-track-duration="{{ $track->duration_ms ? (int)($track->duration_ms / 1000) : 0 }}">
                             <div class="flex items-center gap-3.5 min-w-0">
                                 <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-900 shrink-0 border border-gray-700/60">
-                                    <img src="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                                    <img src="{{ $track->album?->coverUrl()}}"
                                          alt="{{ $track->title }}"
                                          class="w-full h-full object-cover">
                                 </div>
@@ -159,7 +159,7 @@
                         <a href="{{ route('public.albums.show', $album) }}">
                             <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/50 transition-all group shadow-lg">
                                 <div class="overflow-hidden rounded-xl mb-3 aspect-square bg-gray-900 relative">
-                                    <img src="{{ $album->cover_url }}"
+                                    <img src="{{ $album->coverUrl()}}"
                                          alt="{{ $album->title }}"
                                          class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 </div>
@@ -242,7 +242,7 @@
                         <a href="{{ route('public.playlists.show', $playlist) }}">
                             <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/50 transition-all group shadow-lg">
                                 <div class="overflow-hidden rounded-xl mb-3 aspect-square bg-gray-900 relative">
-                                    <img src="{{ $playlist->cover_url }}"
+                                    <img src="{{ $playlist->coverUrl()}}"
                                          alt="{{ $playlist->title }}"
                                          class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 </div>

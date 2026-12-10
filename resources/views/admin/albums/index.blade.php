@@ -35,7 +35,7 @@
             @forelse($album as $item)
                 <div class="flex flex-col gap-3 rounded-2xl border border-white bg-main-dark px-4 py-4 hover:bg-main-light/30 transition-colors text-sm sm:px-6 sm:py-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4 lg:rounded-none lg:border-0">
                     <div class="lg:col-span-1">
-                        <img src="{{ $item->cover_url }}" alt="{{ $item->title }}" class="w-12 h-12 object-cover rounded-xl border border-gray-700 bg-gray-900">
+                        <img src="{{ $item->coverUrl() }}" alt="{{ $item->title }}" class="w-12 h-12 object-cover rounded-xl border border-gray-700 bg-gray-900">
                     </div>
                     <div class="min-w-0 font-semibold text-white lg:col-span-3">
                         <a href="{{ route('admin.albums.show', $item) }}" class="hover:text-violet-300 transition-colors truncate block">

@@ -24,17 +24,27 @@ class Author extends Model
         return $this->hasMany(Track::class);
     }
 
-    public function getImageUrlAttribute(): string
-        {
-            if ($this->image && Storage::disk('public')->exists($this->image)) {
-                return Storage::disk('public')->url($this->image);
-            }
-            
-            return asset('images/default-avatar.svg');
-        }
-
+    // public function getImageUrlAttribute(): string
+    //     {
+    //         if ($this->image && Storage::disk('public')->exists($this->image)) {
+    //             return Storage::disk('public')->url($this->image);
+    //         }
+    //
+    //         return asset('images/default-avatar.svg');
+    //     }
     public function sizeMb(): float
     {
         return round($this->file_size / 1024 ** 2, 2);
+    }
+    public function imageUrl(): string
+    {
+        if (
+            $this->image &&
+            Storage::disk('public')->exists($this->image)
+        ) {
+            return Storage::disk('public')->url($this->image);
+        }
+
+        return asset('images/default-avatar.svg');
     }
 }

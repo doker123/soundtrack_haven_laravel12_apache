@@ -77,7 +77,7 @@
             @forelse($users as $user)
                 <div class="flex flex-col gap-3 rounded-2xl border border-white bg-main-dark px-4 py-4 hover:bg-main-light/30 transition-colors text-sm sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4 lg:rounded-none lg:border-0 lg:py-3.5">
                     <div class="lg:col-span-1">
-                        <img src="{{ $user->avatar?->url ?? asset('images/default-avatar.svg') }}"
+                        <img src="{{ $user->avatarUrl()}}"
                              alt="{{ $user->name }}"
                              class="w-10 h-10 object-cover rounded-full
                                     border border-gray-700 bg-gray-900">

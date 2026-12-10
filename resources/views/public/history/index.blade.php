@@ -29,10 +29,10 @@
                  data-track-url="{{ route('tracks.stream', $entry->track) }}"
                  data-track-title="{{ $entry->track->title }}"
                  data-track-author="{{ $entry->track->author?->name ?? 'Неизвестный автор' }}"
-                 data-track-cover="{{ $entry->track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                 data-track-cover="{{ $entry->track->album?->coverUrl()}}"
                  data-track-duration="{{ $entry->track->duration_ms ? (int)($entry->track->duration_ms / 1000) : 0 }}">
                 <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-900 shrink-0 border border-gray-700/60">
-                    <img src="{{ $track->album?->cover_url ?? asset('images/default-cover.svg') }}"
+                    <img src="{{ $track->album?->coverUrl())}}"
                          alt="{{ $entry->track->title }}"
                          class="w-full h-full object-cover">
                 </div>

@@ -44,7 +44,7 @@
         @forelse($author->albums as $album)
             <div class="bg-main-dark border border-gray-800 rounded-2xl p-4 flex flex-col hover:border-violet-500/40 transition-all group">
                 <a href="{{ route('admin.albums.show', $album) }}" class="aspect-square rounded-xl overflow-hidden mb-3 block bg-gray-900">
-                    <img src="{{ $album->cover_url }}" alt="{{ $album->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="{{ $album->coverUrl() }}" alt="{{ $album->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                 </a>
                 <h3 class="font-bold text-white text-sm truncate">
                     <a href="{{ route('admin.albums.show', $album) }}" class="hover:text-violet-300 transition-colors">

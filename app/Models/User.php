@@ -36,7 +36,6 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -100,12 +99,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Playlist::class)->latest();
     }
-    public function getAvatarUrl(): ?string
+    public function avatarUrl(): string
     {
-        if ($this->avatar && $this->avatar->path) {
-            return asset('storage/' . ltrim($this->avatar->path, '/'));
-        }
-
-        return null;
+        return $this->avatar?->url()
+            ?? asset('images/default-avatar.svg');
     }
 }

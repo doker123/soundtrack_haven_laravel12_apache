@@ -21,7 +21,7 @@
     </div>
     <div class="bg-main-dark border border-gray-800 p-8 rounded-3xl shadow-xl">
         <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-6">
-            <img src="{{ $track->album?->cover_url ?? asset('img/default-cover.png') }}"
+            <img src="{{ $track->album?->coverUrl()}}"
                  alt="{{ $track->title }}"
                  class="w-44 h-44 rounded-2xl object-cover shadow-xl border border-gray-700 bg-gray-900 shrink-0">
             <div class="flex-1 text-center sm:text-left">

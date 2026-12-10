@@ -4,18 +4,24 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use App\Models\Status;
 
 class StatusSeeder extends Seeder
 {
-    
-    private const STATUSES = [
-        ['name' => 'draft',     'display_name' => 'Черновик'],
-        ['name' => 'published', 'display_name' => 'Опубликовано'],
-        ['name' => 'unlisted',  'display_name' => 'По ссылке'],
-        ['name' => 'blocked',   'display_name' => 'Заблокировано'],
-    ];
     public function run(): void
     {
-        DB::table('statuses')->upsert(self::STATUSES, ['name'], ['display_name']);
+        $statuses = [
+            "draft" => "Черновик",
+            "published" => "Опубликовано",
+            "unlisted" => "По ссылке",
+            "blocked" => "Заблокировано",
+        ];
+
+        foreach ($statuses as $name => $displayName) {
+            Status::updateOrCreate(
+                ["name" => $name],
+                ["display_name" => $displayName],
+            );
+        }
     }
 }

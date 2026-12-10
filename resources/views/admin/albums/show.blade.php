@@ -20,7 +20,7 @@
         </div>
     </div>
     <div class="flex flex-col md:flex-row gap-8 items-start bg-main-dark border border-gray-800 p-8 rounded-3xl mb-8 shadow-xl">
-        <img src="{{ $album->cover_url }}" alt="{{ $album->title }}" class="w-56 h-56 object-cover rounded-2xl shadow-xl shrink-0 border border-gray-700 bg-gray-900">
+        <img src="{{ $album->coverUrl() }}" alt="{{ $album->title }}" class="w-56 h-56 object-cover rounded-2xl shadow-xl shrink-0 border border-gray-700 bg-gray-900">
         <div class="flex-1">
             <span class="inline-block px-3 py-1 bg-violet-950 text-violet-300 text-xs font-semibold rounded-full border border-violet-800 mb-3">
                 {{ $album->status?->name ?? 'Альбом' }}

@@ -11,7 +11,7 @@ class Role extends Model
         'name',
     ];
 
-    
+
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
